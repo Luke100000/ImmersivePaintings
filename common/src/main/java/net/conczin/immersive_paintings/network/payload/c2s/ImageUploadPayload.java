@@ -1,6 +1,7 @@
 package net.conczin.immersive_paintings.network.payload.c2s;
 
 import net.conczin.immersive_paintings.Main;
+import net.conczin.immersive_paintings.Permission;
 import net.conczin.immersive_paintings.network.SegmentManager;
 import net.conczin.immersive_paintings.network.payload.ImmersivePayload;
 import net.conczin.immersive_paintings.registration.Configs;
@@ -27,7 +28,7 @@ public record ImageUploadPayload(byte[] data, int segment, int totalSegments) im
 
     @Override
     public void handle(Player player, Runner runner) {
-        if (!player.hasPermissions(Configs.COMMON.uploadPermissionLevel)) return;
+        if (!Permission.UPLOAD.check(player)) return;
 
         String key = player.getStringUUID();
         byte[] data = data();

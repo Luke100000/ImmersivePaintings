@@ -13,17 +13,23 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.entity.player.Player;
 
-public record OpenGuiPayload(GuiType guiType, int entityId, int minResolution, int maxResolution, boolean showOtherPlayersPaintings, int uploadPermissionLevel) implements ImmersivePayload {
+public record OpenGuiPayload(GuiType guiType, int entityId, int minResolution, int maxResolution, boolean showOtherPlayersPaintings, boolean canUpload, boolean canModerate) implements ImmersivePayload {
     public static final Type<OpenGuiPayload> TYPE = new Type<>(Main.locate("open_gui"));
-    public static final StreamCodec<FriendlyByteBuf, OpenGuiPayload> STREAM_CODEC = StreamCodec.composite(
-        GuiType.STREAM_CODEC, OpenGuiPayload::guiType,
-        ByteBufCodecs.INT, OpenGuiPayload::entityId,
-        ByteBufCodecs.INT, OpenGuiPayload::minResolution,
-        ByteBufCodecs.INT, OpenGuiPayload::maxResolution,
-        ByteBufCodecs.BOOL, OpenGuiPayload::showOtherPlayersPaintings,
-        ByteBufCodecs.INT, OpenGuiPayload::uploadPermissionLevel,
-        OpenGuiPayload::new
-    );
+    public static final StreamCodec<FriendlyByteBuf, OpenGuiPayload> STREAM_CODEC = StreamCodec.ofMember(OpenGuiPayload::write, OpenGuiPayload::new);
+
+    private OpenGuiPayload(FriendlyByteBuf buf) {
+        this(GuiType.STREAM_CODEC.decode(buf), buf.readInt(), buf.readInt(), buf.readInt(), buf.readBoolean(), buf.readBoolean(), buf.readBoolean());
+    }
+
+    private void write(FriendlyByteBuf buf) {
+        GuiType.STREAM_CODEC.encode(buf, guiType);
+        buf.writeInt(entityId);
+        buf.writeInt(minResolution);
+        buf.writeInt(maxResolution);
+        buf.writeBoolean(showOtherPlayersPaintings);
+        buf.writeBoolean(canUpload);
+        buf.writeBoolean(canModerate);
+    }
 
     @Override
     public void handle(Player player, Runner runnable) {
@@ -32,11 +38,12 @@ public record OpenGuiPayload(GuiType guiType, int entityId, int minResolution, i
         int minResolution = minResolution();
         int maxResolution = maxResolution();
         boolean showOtherPlayersPaintings = showOtherPlayersPaintings();
-        int uploadPermissionLevel = uploadPermissionLevel();
+        boolean canUpload = canUpload();
+        boolean canModerate = canModerate();
 
         runnable.run(() -> {
             if (type == GuiType.EDITOR)
-                ScreenProxy.load(entityId, minResolution, maxResolution, showOtherPlayersPaintings, uploadPermissionLevel);
+                ScreenProxy.load(entityId, minResolution, maxResolution, showOtherPlayersPaintings, canUpload, canModerate);
         });
     }
 
@@ -58,11 +65,11 @@ public record OpenGuiPayload(GuiType guiType, int entityId, int minResolution, i
 
     // Move to different class so that the network registration does not think Screen is being loaded on the server
     private static class ScreenProxy {
-        public static void load(int entityId, int minResolution, int maxResolution, boolean showOtherPlayersPaintings, int uploadPermissionLevel) {
+        public static void load(int entityId, int minResolution, int maxResolution, boolean showOtherPlayersPaintings, boolean canUpload, boolean canModerate) {
             Minecraft.getInstance().setScreen(new ImmersivePaintingScreen(
                     entityId,
                     minResolution, maxResolution,
-                    showOtherPlayersPaintings, uploadPermissionLevel
+                    showOtherPlayersPaintings, canUpload, canModerate
             ));
         }
     }

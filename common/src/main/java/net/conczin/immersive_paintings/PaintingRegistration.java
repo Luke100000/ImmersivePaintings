@@ -34,7 +34,7 @@ public class PaintingRegistration {
         int resolution = painting.resolution();
         String name = painting.name();
 
-        if (!player.hasPermissions(Configs.COMMON.uploadPermissionLevel)) {
+        if (!Permission.UPLOAD.check(player)) {
             onError.accept("no_permission");
             return null;
         }

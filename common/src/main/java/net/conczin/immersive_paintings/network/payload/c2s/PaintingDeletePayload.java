@@ -2,6 +2,7 @@ package net.conczin.immersive_paintings.network.payload.c2s;
 
 import net.conczin.immersive_paintings.Main;
 import net.conczin.immersive_paintings.Painting;
+import net.conczin.immersive_paintings.Permission;
 import net.conczin.immersive_paintings.ServerPaintingManager;
 import net.conczin.immersive_paintings.network.NetworkHandler;
 import net.conczin.immersive_paintings.network.payload.ImmersivePayload;
@@ -45,7 +46,7 @@ public record PaintingDeletePayload(ResourceLocation identifier, boolean adminDe
 
             UUID authorUUID = painting.authorUUID();
 
-            if (!(authorUUID.equals(player.getUUID()) || player.hasPermissions(4))) {
+            if (!(authorUUID.equals(player.getUUID()) || Permission.MODERATE.check(player))) {
                 Main.LOGGER.warn("Player {} tried to delete painting {}, which they do not own", player, identifier);
                 return;
             }

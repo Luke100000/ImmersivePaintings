@@ -51,7 +51,8 @@ public class ImmersivePaintingScreen extends Screen {
     final int minResolution;
     final int maxResolution;
     final boolean showOtherPlayersPaintings;
-    final int uploadPermissionLevel;
+    final boolean canUpload;
+    final boolean canModerate;
 
     public final ImmersivePaintingEntity entity;
 
@@ -86,13 +87,14 @@ public class ImmersivePaintingScreen extends Screen {
 
     private final static ExecutorService service = Executors.newFixedThreadPool(1);
 
-    public ImmersivePaintingScreen(int entityId, int minResolution, int maxResolution, boolean showOtherPlayersPaintings, int uploadPermissionLevel) {
+    public ImmersivePaintingScreen(int entityId, int minResolution, int maxResolution, boolean showOtherPlayersPaintings, boolean canUpload, boolean canModerate) {
         super(Component.translatable("item.immersive_paintings.painting"));
 
         this.minResolution = minResolution;
         this.maxResolution = maxResolution;
         this.showOtherPlayersPaintings = showOtherPlayersPaintings && Configs.CLIENT.showOtherPlayersPaintings; // Prefer server, fall back to the client if they mismatch
-        this.uploadPermissionLevel = uploadPermissionLevel;
+        this.canUpload = canUpload;
+        this.canModerate = canModerate;
 
         if (Minecraft.getInstance().level != null && Minecraft.getInstance().level.getEntity(entityId) instanceof ImmersivePaintingEntity painting) {
             entity = painting;
@@ -237,10 +239,10 @@ public class ImmersivePaintingScreen extends Screen {
             List<Page> b = new LinkedList<>();
             b.add(Page.YOURS);
             b.add(Page.DATAPACKS);
-            if (showOtherPlayersPaintings || isOp()) {
+            if (showOtherPlayersPaintings || canModerate) {
                 b.add(Page.PLAYERS);
             }
-            if (Minecraft.getInstance().player == null || Minecraft.getInstance().player.hasPermissions(uploadPermissionLevel)) {
+            if (canUpload) {
                 b.add(Page.NEW);
             }
             b.add(Page.FRAME);
@@ -814,7 +816,7 @@ public class ImmersivePaintingScreen extends Screen {
                             tooltip.add(Component.translatable("immersive_paintings.gui.nsfw").withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
                         }
 
-                        if (page == Page.YOURS || page == Page.PLAYERS && isOp()) {
+                        if (page == Page.YOURS || page == Page.PLAYERS && canModerate) {
                             tooltip.add(Component.translatable("immersive_paintings.gui.right_click_to_modify").withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
                         }
                     });
@@ -833,7 +835,7 @@ public class ImmersivePaintingScreen extends Screen {
                                 }
                             },
                             sender -> {
-                                if (page == Page.YOURS || page == Page.PLAYERS && isOp()) {
+                                if (page == Page.YOURS || page == Page.PLAYERS && canModerate) {
                                     selectedPainting = identifier;
                                     editReturnPage = page;
                                     setPage(Page.EDIT);
@@ -923,7 +925,7 @@ public class ImmersivePaintingScreen extends Screen {
                     Painting p = e.getValue();
                     return (
                                    (page == Page.YOURS && !p.is(Painting.Type.DATAPACK) && p.authorUUID().equals(uuid)) ||
-                                   (page == Page.PLAYERS && !p.is(Painting.Type.DATAPACK) && (!p.has(Painting.Flag.HIDDEN) || isOp()) && (!p.has(Painting.Flag.NSFW) || Configs.CLIENT.showNSFWPaintings || isOp())) ||
+                                   (page == Page.PLAYERS && !p.is(Painting.Type.DATAPACK) && (!p.has(Painting.Flag.HIDDEN) || canModerate) && (!p.has(Painting.Flag.NSFW) || Configs.CLIENT.showNSFWPaintings || canModerate)) ||
                                    (page == Page.DATAPACKS && p.is(Painting.Type.DATAPACK))
                            ) &&
                            p.has(Painting.Flag.GRAFFITI) == entity.isGraffiti() &&
@@ -944,10 +946,6 @@ public class ImmersivePaintingScreen extends Screen {
         NetworkHandler.Client.sendToServer(new PaintingEditPayload(entity.getId(), Map.of(
                 PaintingEditPayload.Option.DEPTH_OFFSET, Integer.toString(entity.getDepthOffset())
         )));
-    }
-
-    private boolean isOp() {
-        return Minecraft.getInstance().player != null && Minecraft.getInstance().player.hasPermissions(4);
     }
 
     private void setSelectionPage(int p) {

@@ -2,6 +2,7 @@ package net.conczin.immersive_paintings.network.payload.c2s;
 
 import net.conczin.immersive_paintings.Main;
 import net.conczin.immersive_paintings.Painting;
+import net.conczin.immersive_paintings.Permission;
 import net.conczin.immersive_paintings.ServerPaintingManager;
 import net.conczin.immersive_paintings.network.NetworkHandler;
 import net.conczin.immersive_paintings.network.payload.ImmersivePayload;
@@ -31,7 +32,7 @@ public record PaintingFlagPayload(ResourceLocation identifier, Painting.Flag fla
             if (server == null || flag != Painting.Flag.HIDDEN && flag != Painting.Flag.NSFW) return;
 
             Painting painting = ServerPaintingManager.getCustomPaintings(server).get(identifier);
-            if (painting == null || !(painting.authorUUID().equals(player.getUUID()) || player.hasPermissions(4))) return;
+            if (painting == null || !(painting.authorUUID().equals(player.getUUID()) || Permission.MODERATE.check(player))) return;
 
             EnumSet<Painting.Flag> flags = EnumSet.copyOf(painting.flags());
             if (value) {

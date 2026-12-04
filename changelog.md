@@ -1,3 +1,7 @@
+# 0.8.2
+
+* Added permission nodes for LuckPerms and NeoForge Permissions
+
 # 0.8.1
 
 * Added `requireSolidSupport`

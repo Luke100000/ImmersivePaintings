@@ -1,9 +1,6 @@
 package net.conczin.immersive_paintings.entity;
 
-import net.conczin.immersive_paintings.ClientPaintingManager;
-import net.conczin.immersive_paintings.Main;
-import net.conczin.immersive_paintings.Painting;
-import net.conczin.immersive_paintings.ServerPaintingManager;
+import net.conczin.immersive_paintings.*;
 import net.conczin.immersive_paintings.compat.PaintingImports;
 import net.conczin.immersive_paintings.config.CommonConfig;
 import net.conczin.immersive_paintings.network.NetworkHandler;
@@ -225,7 +222,8 @@ public class ImmersivePaintingEntity extends HangingEntity {
                 NetworkHandler.sendToClient(serverPlayer, new OpenGuiPayload(
                         OpenGuiPayload.GuiType.EDITOR, getId(),
                         config.minPaintingResolution, config.maxPaintingResolution,
-                        config.showOtherPlayersPaintings, config.uploadPermissionLevel
+                        config.showOtherPlayersPaintings,
+                        Permission.UPLOAD.check(serverPlayer), Permission.MODERATE.check(serverPlayer)
                 ));
             }
             return InteractionResult.CONSUME;

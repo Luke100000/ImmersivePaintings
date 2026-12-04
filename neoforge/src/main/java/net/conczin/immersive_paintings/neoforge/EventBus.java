@@ -1,8 +1,9 @@
 package net.conczin.immersive_paintings.neoforge;
 
 import net.conczin.immersive_paintings.Main;
-import net.conczin.immersive_paintings.network.LazyNetworkManager;
 import net.conczin.immersive_paintings.ServerPaintingManager;
+import net.conczin.immersive_paintings.neoforge.platform.NeoForgePlatformHelper;
+import net.conczin.immersive_paintings.network.LazyNetworkManager;
 import net.conczin.immersive_paintings.registration.Command;
 import net.conczin.immersive_paintings.resources.PaintingsLoader;
 import net.minecraft.server.level.ServerPlayer;
@@ -14,12 +15,18 @@ import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.neoforged.neoforge.server.permission.events.PermissionGatherEvent;
 
 @EventBusSubscriber(modid = Main.MOD_ID, bus = Bus.GAME)
 public class EventBus {
     @SubscribeEvent
     public static void registerCommands(RegisterCommandsEvent event) {
         Command.registerCommands(event.getDispatcher()::register);
+    }
+
+    @SubscribeEvent
+    public static void registerPermissions(PermissionGatherEvent.Nodes event) {
+        event.addNodes(NeoForgePlatformHelper.getNodes());
     }
 
     @SubscribeEvent

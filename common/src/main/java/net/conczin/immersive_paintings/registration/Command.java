@@ -2,6 +2,7 @@ package net.conczin.immersive_paintings.registration;
 
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.conczin.immersive_paintings.Painting;
+import net.conczin.immersive_paintings.Permission;
 import net.conczin.immersive_paintings.ServerPaintingManager;
 import net.conczin.immersive_paintings.network.payload.c2s.PaintingDeletePayload;
 import net.conczin.immersive_paintings.util.PaintingArgumentType;
@@ -16,7 +17,7 @@ import java.util.function.Consumer;
 
 public class Command {
     private static final LiteralArgumentBuilder<CommandSourceStack> PAINTING_COMMAND = Commands.literal("immersive_paintings")
-        .requires(source -> source.hasPermission(2))
+        .requires(source -> source.getPlayer() == null ? source.hasPermission(Permission.COMMAND.getFallbackLevel()) : Permission.COMMAND.check(source.getPlayer()))
         .then(
             Commands.literal("delete").then(
                 Commands.argument("author", PaintingArgumentType.single())
