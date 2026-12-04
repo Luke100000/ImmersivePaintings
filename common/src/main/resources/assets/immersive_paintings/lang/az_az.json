@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "Varlıq rəngləmələrlə toqquşa bilərmi",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "Yalnız Oyunçular Rəsmləri Məhv Ede Bilir",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "Yalnız birbaşa oyunçu hücumları rəsm əsərlərinə və qraffitiyə zərər verə bilər.",
+  "config.immersive_paintings.common.protectFromAdventureMode": "Macəra rejimindən qoruyun",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "Macəra rejimində oyunçular rəsm əsərlərini və qraffitini redaktə edə və ya məhv edə bilməzlər.",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "Digər Oyunçuların Rəngləmələrini Göstər",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "Başqa oyunçunun rəngləmələri rəngləmə redaktə GUI-də görünürmü",
   "config.immersive_paintings.common.automaticImageResizing": "Avtomatik Şəkil Ölçüsünü Dəyişmə",
