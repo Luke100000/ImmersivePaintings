@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "Possunt res collidere cum picturis",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "Solum Lusores Picturas Delere Possunt",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "Solum impetus lusorum directi picturas et graffiti laedere possunt.",
+  "config.immersive_paintings.common.protectFromAdventureMode": "Tute a modo adventurae",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "Lusores in modo adventurae picturas et graffiti edere nec delere possunt.",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "Aliena Picturae Luseri Monstrare",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "Suntne picturae alterius lusori visibiles in GUI picturae edendi",
   "config.immersive_paintings.common.automaticImageResizing": "Imago Automatice Reductio",
