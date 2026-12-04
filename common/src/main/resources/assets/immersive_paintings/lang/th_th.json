@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "วัตถุสามารถชนกับภาพวาดได้หรือไม่",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "มีเพียงผู้เล่นเท่านั้นที่สามารถทำลายภาพวาดได้",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "มีเพียงการโจมตีโดยตรงจากผู้เล่นเท่านั้นที่สามารถทำให้ภาพวาดและกราฟฟิตีได้รับความเสียหาย",
+  "config.immersive_paintings.common.protectFromAdventureMode": "ป้องกันไม่ให้เข้าสู่โหมดผจญภัย",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "ผู้เล่นในโหมดผจญภัยไม่สามารถแก้ไขหรือทำลายภาพวาดและกราฟฟิตีได้",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "แสดงภาพวาดของผู้เล่นอื่น",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "ภาพวาดของผู้เล่นคนอื่นสามารถมองเห็นได้ในหน้าต่างแก้ไขภาพวาดหรือไม่",
   "config.immersive_paintings.common.automaticImageResizing": "การปรับขนาดภาพอัตโนมัติ",
