@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "Voi kohteet törmäävät maalauksiin",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "Vain Pelaajat voivat Tuhota Maalauksia",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "Vain suorat pelaajahyökkäykset voivat vahingoittaa maalauksia ja graffitia",
+  "config.immersive_paintings.common.protectFromAdventureMode": "Suojaa Seikkailutilasta",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "Seikkailutilassa olevat pelaajat eivät voi muokata tai tuhota maalauksia ja graffitiä",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "Näytä Muiden Pelaajien Maalaukset",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "Ovatko muut pelaajan maalaukset näkyvissä maalauksen käyttöliittymän muokkauksessa",
   "config.immersive_paintings.common.automaticImageResizing": "Automaattinen Kuvan Koon Muuttaminen",
