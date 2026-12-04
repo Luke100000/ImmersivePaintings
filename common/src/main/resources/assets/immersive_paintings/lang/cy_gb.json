@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "A all endidau gysylltu â phaeintiadau",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "Dim ond Chwaraewyr All Ddinistrio Paentiadau",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "Dim ond ymosodiadau uniongyrchol gan chwaraewyr all niweidio paentiadau a graffiti.",
+  "config.immersive_paintings.common.protectFromAdventureMode": "Diogelu rhag Modd Antur",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "Ni all chwaraewyr yn y modd antur olygu nac dinistrio paentiadau a graffiti.",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "Dangos Paentiadau Chwaraewr Eraill",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "A ydy paentiadau chwaraewr arall yn weladwy yn y GUI golygu paentiadau",
   "config.immersive_paintings.common.automaticImageResizing": "Addasu Delweddau Yn Awtomatig",
