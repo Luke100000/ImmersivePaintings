@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "Jista' jkun hemm kollisioni bejn l-entitajiet u l-pitturi",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "Biss il-plejers jistgħu jħassru l-pitturi",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "Hekk biss l-attakki diretti tal-plejers jistgħu jikkawżaw ħsara lil pitturi u graffiti.",
+  "config.immersive_paintings.common.protectFromAdventureMode": "Ħares minn Modalità ta' Avventura",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "Il-plejers fil-modalità ta' avventura ma jistgħux jeditjaw jew jeqirdu pitturi u graffiti.",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "Uri l-Pitturi tal-Plejers L-oħra",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "Huma viżibbli l-pitturi tal-plejers l-oħra fil-GUI tat-tnedija tal-pittura?",
   "config.immersive_paintings.common.automaticImageResizing": "Ħwejjeġ Immaġini Awtomatiku",
