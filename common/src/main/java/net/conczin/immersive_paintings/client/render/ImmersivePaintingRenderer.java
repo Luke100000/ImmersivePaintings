@@ -98,8 +98,8 @@ public class ImmersivePaintingRenderer<T extends ImmersivePaintingEntity> extend
         super.submit(renderState, poseStack, collector, cameraState);
 
         poseStack.pushPose();
-        poseStack.mulPose(Axis.YP.rotationDegrees(-renderState.yRot));
-        poseStack.mulPose(Axis.XP.rotationDegrees(-renderState.xRot));
+        poseStack.rotate(Axis.YP.rotationDegrees(-renderState.yRot));
+        poseStack.rotate(Axis.XP.rotationDegrees(-renderState.xRot));
 
         if (renderState.isGraffiti) {
             double distanceSquared = renderState.distanceToCameraSq;
@@ -111,7 +111,7 @@ public class ImmersivePaintingRenderer<T extends ImmersivePaintingEntity> extend
             poseStack.translate(0, 0, Math.max(rasterOffset, distanceSquared * GRAFFITI_DEPTH_SCALE));
         }
 
-        poseStack.mulPose(Axis.ZP.rotationDegrees(renderState.wobble));
+        poseStack.rotate(Axis.ZP.rotationDegrees(renderState.wobble));
         poseStack.scale(0.0625f, 0.0625f, 0.0625f);
 
         boolean hasFrame = !renderState.frame.equals(ImmersivePaintings.NONE_LOCATION);
