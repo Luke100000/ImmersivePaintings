@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "Entitateek pinturarekin talka egin dezakete",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "Bakarrik jokalariek margolanak suntsitu ditzakete",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "Bakarrik jokalariaren eraso zuzenek kalte egin diezaiokete margolan eta grafitiei.",
+  "config.immersive_paintings.common.protectFromAdventureMode": "Abentura modutik babestu",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "Abentura moduan dauden jokalariek ezin dituzte margolanak eta grafitiak editatu edo suntsitu.",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "Beste Jokalarien Pinturak Ikusi",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "Beste jokalari baten pinturak ikusgarriak al dira pintura editatzeko GUIan",
   "config.immersive_paintings.common.automaticImageResizing": "Irudiak Automatikoki Neurrira egokitzea",
