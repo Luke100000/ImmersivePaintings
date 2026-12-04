@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "Объекттар рәсемдәр менән бәрелешә ала",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "Тик уйынсылар ғына картиналарҙы юҡ итә ала",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "Рәсемдәрҙе һәм граффитиҙы зыянлау өсөн тик уйынсыларҙың тура һөжүмдәре генә мөмкин.",
+  "config.immersive_paintings.common.protectFromAdventureMode": "Авантюр режимынан һаҡлау",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "Мажара режимында уйынсылар картиналарҙы һәм граффитиҙы мөхәррирләй һәм юҡ итә алмай.",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "Башҡа уйынсыларҙың рәсемдәрен күрһәтергә",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "Башҡа уйынсыларҙың рәсемдәре рәсем редактирлау GUI-ында күренеме?",
   "config.immersive_paintings.common.automaticImageResizing": "Автоматик рәсемдәрҙе һурҙырға",
