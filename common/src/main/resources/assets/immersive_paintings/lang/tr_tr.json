@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "Varlıklar resimlerle çarpışabilir mi?",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "Sadece Oyuncular Tabloları Yok Edebilir",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "Sadece oyuncuların doğrudan saldırıları tablolara ve grafitilere zarar verebilir",
+  "config.immersive_paintings.common.protectFromAdventureMode": "Macera Modundan Koruma",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "Macera modundaki oyuncular, tabloları ve grafitileri düzenleyemez veya yok edemez",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "Diğer Oyuncuların Resimlerini Göster",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "Diğer oyuncuların resimleri resim düzenleme GUI'sinde görünür mü?",
   "config.immersive_paintings.common.automaticImageResizing": "Otomatik Görüntü Yeniden Boyutlandırma",
