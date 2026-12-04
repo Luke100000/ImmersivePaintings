@@ -2,6 +2,7 @@ package net.conczin.immersive_paintings.neoforge;
 
 import net.conczin.immersive_paintings.ImmersivePaintings;
 import net.conczin.immersive_paintings.ServerPaintingManager;
+import net.conczin.immersive_paintings.neoforge.platform.NeoForgePlatformHelper;
 import net.conczin.immersive_paintings.network.LazyNetworkManager;
 import net.conczin.immersive_paintings.registry.*;
 import net.conczin.immersive_paintings.network.NetworkHandler;
@@ -28,6 +29,7 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import net.neoforged.neoforge.registries.RegisterEvent;
+import net.neoforged.neoforge.server.permission.events.PermissionGatherEvent;
 
 @Mod(ImmersivePaintings.MOD_ID)
 @EventBusSubscriber(modid = ImmersivePaintings.MOD_ID)
@@ -104,5 +106,10 @@ public final class CommonNeoForge {
     @SubscribeEvent
     public static void onAddReloadListener(AddServerReloadListenersEvent event) {
         event.addListener(PaintingsLoader.ID, new PaintingsLoader());
+    }
+
+    @SubscribeEvent
+    public static void registerPermissions(PermissionGatherEvent.Nodes event) {
+        event.addNodes(NeoForgePlatformHelper.getNodes());
     }
 }

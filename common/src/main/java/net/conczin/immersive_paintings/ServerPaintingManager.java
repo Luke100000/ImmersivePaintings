@@ -4,6 +4,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.conczin.immersive_paintings.network.NetworkHandler;
 import net.conczin.immersive_paintings.network.payload.c2s.ImageUploadPayload;
 import net.conczin.immersive_paintings.network.payload.s2c.PaintingSyncPayload;
+import net.conczin.immersive_paintings.network.payload.s2c.PermissionsPayload;
 import net.conczin.immersive_paintings.registry.Config;
 import net.conczin.immersive_paintings.util.Cache;
 import net.conczin.immersive_paintings.util.ImageManipulations;
@@ -150,6 +151,8 @@ public class ServerPaintingManager extends SavedData {
         }
 
         payloads.forEach(payload -> NetworkHandler.sendToClient(player, payload));
+
+        NetworkHandler.sendToClient(player, PermissionsPayload.of(player));
     }
 
     private static class ServerCache extends Cache<Identifier, byte[]> {

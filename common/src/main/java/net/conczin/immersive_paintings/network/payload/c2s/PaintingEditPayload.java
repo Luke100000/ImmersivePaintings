@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import io.netty.buffer.ByteBuf;
 import net.conczin.immersive_paintings.ImmersivePaintings;
 import net.conczin.immersive_paintings.Painting;
+import net.conczin.immersive_paintings.Permission;
 import net.conczin.immersive_paintings.ServerPaintingManager;
 import net.conczin.immersive_paintings.entity.ImmersivePaintingEntity;
 import net.conczin.immersive_paintings.network.payload.ImmersivePayload;
@@ -12,7 +13,6 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
-import net.minecraft.server.permissions.Permissions;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -38,7 +38,7 @@ public record PaintingEditPayload(UUID entityId, Map<Option, String> options) im
         runner.run(() -> {
             Entity entity = player.level().getEntity(entityId);
 
-            if (entity instanceof ImmersivePaintingEntity painting && player.mayBuild() && player.isWithinEntityInteractionRange(painting, 1.0)) {
+            if (entity instanceof ImmersivePaintingEntity painting && ImmersivePaintingEntity.canBeModifiedBy(player) && player.isWithinEntityInteractionRange(painting, 1.0)) {
                 options.forEach((option, value) -> {
                     switch (option) {
                         case Option.MOTIVE:
@@ -51,7 +51,7 @@ public record PaintingEditPayload(UUID entityId, Map<Option, String> options) im
 
                             Painting selectedPainting = target.get();
                             boolean owner = selectedPainting.authorUUID().equals(player.getUUID());
-                            boolean operator = player.permissions().hasPermission(Permissions.COMMANDS_OWNER);
+                            boolean operator = Permission.MODERATE.check(player);
                             boolean allowed = (!selectedPainting.has(Painting.Flag.HIDDEN) || owner || operator)
                                     && selectedPainting.has(Painting.Flag.GRAFFITI) == painting.isGraffiti();
 
