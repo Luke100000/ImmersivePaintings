@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "Kan entiteite met skilderye bots",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "Slegs spelers kan skilderye vernietig",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "Slegs direkte speler-aanvalle kan skilderye en graffiti beskadig.",
+  "config.immersive_paintings.common.protectFromAdventureMode": "Beskerm teen avontuurmodus",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "Spelers in avontuursmodus kan nie skilderye en graffiti wysig of vernietig nie.",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "Wys ander speler se skilderye",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "Is ander speler se skilderye sigbaar in die skildery-redigeer GUI",
   "config.immersive_paintings.common.automaticImageResizing": "Automaties beeldgrootte aanpas",
