@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "क्या इकाइयाँ चित्रों के साथ टकरा सकती हैं",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "केवल खिलाड़ी ही चित्रों को नष्ट कर सकते हैं",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "केवल सीधे खिलाड़ी के हमले ही चित्रों और ग्राफिटी को नुकसान पहुँचा सकते हैं।",
+  "config.immersive_paintings.common.protectFromAdventureMode": "साहसिक मोड से सुरक्षित रखें",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "एडवेंचर मोड में खिलाड़ी चित्रों और ग्राफिटी को संपादित या नष्ट नहीं कर सकते।",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "अन्य खिलाड़ियों के चित्र दिखाएँ",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "क्या अन्य खिलाड़ियों के चित्र चित्र संपादित GUI में दिखाई देते हैं",
   "config.immersive_paintings.common.automaticImageResizing": "स्वचालित छवि आकार परिवर्तन",

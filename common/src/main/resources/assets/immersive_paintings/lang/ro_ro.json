@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "Poți entități să se ciocnească cu picturi",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "Doar jucătorii pot distruge picturile",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "Numai atacurile direct ale jucătorilor pot afecta picturile și graffiti-ul",
+  "config.immersive_paintings.common.protectFromAdventureMode": "Protejează de modul aventură",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "Jucătorii în modul aventură nu pot edita sau distruge picturi şi graffiti",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "Arată picturile altor jucători",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "Sunt picturile celuilalt jucător vizibile în editarea picturii GUI",
   "config.immersive_paintings.common.automaticImageResizing": "Redimensionare automată a imaginilor",

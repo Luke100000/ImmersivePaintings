@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "Nwere ike ịbụ ndị a na-emekọrịta na eserese",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "Naanị ndị egwuregwu nwere ike imebi eserese",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "Naanị mwakpo ozugbo nke ndị egwuregwu nwere ike imerụ eserese na graffiti.",
+  "config.immersive_paintings.common.protectFromAdventureMode": "Chebe pụọ na Ụdị Njem",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "Ndị egwuregwu nọ na ọnọdụ njem apụghị dezie ma ọ bụ bibie eserese na graffiti.",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "Gosi Eserese Ndị Ọzọ",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "O nwere ndị ọzọ na-eme nke a na-achọpụta na GUI ndozi eserese",
   "config.immersive_paintings.common.automaticImageResizing": "Nchịkọta Ihe osise nke Akwụkwọ",

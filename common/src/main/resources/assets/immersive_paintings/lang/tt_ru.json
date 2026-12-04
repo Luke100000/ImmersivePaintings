@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "Объектлар рәсемнәр белән бәрелешә ала",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "Рәсемнәрне бары тик уенчылар гына җимерә ала",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "Рәсемнәргә һәм граффитига зыян китерә алучы — бары тик уенчының турыдан-туры һөҗүмнәре генә.",
+  "config.immersive_paintings.common.protectFromAdventureMode": "Маҗара режимыннан саклау",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "Маҗара режимында уенчылар рәсемнәрне һәм граффитины үзгәртә дә, юк итә дә алмыйлар.",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "Башка oyuncыларның рәсмилектәрен күрсәт",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "Башка oyuncыларның рәсмилектәре рәсем төзәтмәсендә күренәме",
   "config.immersive_paintings.common.automaticImageResizing": "Автоматты рәсемнәрне зурлык белән көйләү",

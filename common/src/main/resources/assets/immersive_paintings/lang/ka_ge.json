@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "შეძლებენ თუ არა სუბიექტები ნახატებთან შეჯახება",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "მხოლოდ მოთამაშეებს შეუძლიათ ნახატების განადგურება",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "მხოლოდ მოთამაშის პირდაპირი თავდასხმები შეუძლია დააზიანოს ნახატებსა და გრაფიტის.",
+  "config.immersive_paintings.common.protectFromAdventureMode": "დაიცავი თავგადასავლების რეჟიმისგან",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "თავგადასავლის რეჟიმში მოთამაშეებს არ შეუძლიათ ნახატებისა და გრაფიტის რედაქტირება ან განადგურება.",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "მთელი მოთამაშის ნახატების ჩვენება",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "იყვენენ თუ არა სხვა მოთამაშის ნახატები ნახატის რედაქტირების GUI-ში",
   "config.immersive_paintings.common.automaticImageResizing": "ავტომატური სურათების ზომის შეცვლა",

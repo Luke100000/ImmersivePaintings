@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "קקען ערנטיטיעס קאָלעזשירן מיט פאַבריקן",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "נאָר שפּילערס קענען פֿאַרניכטן מאָלערייען",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "נאָר דירעקטע אַטאַקעס פֿון שפּילערס קענען שאָדן מאָלונגען און גראַפיטי.",
+  "config.immersive_paintings.common.protectFromAdventureMode": "שוץ פֿון אַוואַנטורע־מאָדוס",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "שפּילערס אין אַווענטור־מאָד קענען נישט רעדאַגירן אָדער צעשטערן מאָלערייען און גראַפיטי.",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "ציג פאַרשטייט פאַבריקן פון אנדערע שפּילערס",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "איר פארשטיי אָדער ניט, די פּאַבריקן פון אַנדערע שפּילערס זענען וויוייַטבאר אין דער פאַבריק רעדאַגירן GUI",
   "config.immersive_paintings.common.automaticImageResizing": "אָוטאָמאַטיש בילד יידיש אַנטשפּלאַטן",

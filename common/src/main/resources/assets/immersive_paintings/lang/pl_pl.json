@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "Można kolidować jednostki z obrazami",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "Tylko Gracze mogą niszczyć Obrazy",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "Tylko bezpośrednie ataki graczy mogą zadawać obrażenia obrazom i graffiti",
+  "config.immersive_paintings.common.protectFromAdventureMode": "Chroń przed Tryb Przygody",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "Gracze w trybie przygodowym nie mogą edytować ani niszczyć obrazów i graffiti",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "Pokaż Obrazy Innego Gracza",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "Obrazy innego gracza są widoczne w interfejsie edycji obrazu",
   "config.immersive_paintings.common.automaticImageResizing": "Automatyczny rozmiar obrazu",

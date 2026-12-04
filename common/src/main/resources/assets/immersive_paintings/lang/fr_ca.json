@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "Les entités peuvent-elles entrer en collision avec des peintures",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "Seuls les joueurs peuvent détruire les tableaux",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "Seules les attaques directes des joueurs peuvent endommager les tableaux et les graffitis",
+  "config.immersive_paintings.common.protectFromAdventureMode": "Se protéger du mode Aventure",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "Les joueurs en mode aventure ne peuvent ni modifier ni détruire les tableaux et les graffitis.",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "Afficher les peintures des autres joueurs",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "Les peintures des autres joueurs sont-elles visibles dans l'interface de modification de peinture ?",
   "config.immersive_paintings.common.automaticImageResizing": "Redimensionnement automatique des images",

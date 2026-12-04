@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "Үүсгэгчид зургуудтай мөргөлдөж болох уу?",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "Зургуудыг зөвхөн тоглогчид л сүйтгэж чадна",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "Зургуудыг болон граффитиг зөвхөн тоглогчийн шууд довтолгоо л гэмтээж чадна.",
+  "config.immersive_paintings.common.protectFromAdventureMode": "Адал явдалт горимд хамгаалах",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "Адал явдалт горимд тоглогчид зураг болон граффитиг засах эсвэл устгах боломжгүй.",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "Бусдын хэрэглэгчийн зургуудыг харуулах",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "Бусдын хэрэглэгчийн зургийг засах GUI-д харагдаж байна уу?",
   "config.immersive_paintings.common.automaticImageResizing": "Автомат зураг хэмжээг өөрчлөх",

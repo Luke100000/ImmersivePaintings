@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "Geta aðilar rekist á myndir",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "Aðeins leikmenn geta eyðilagt málverk",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "Aðeins bein árásir leikmanna geta skaðað málverk og veggjakrot.",
+  "config.immersive_paintings.common.protectFromAdventureMode": "Verndaðu gegn ævintýramóti",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "Leikmenn í ævintýramáta geta ekki breytt né eyðilagt málverk og veggjakrot.",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "Sýna myndir annarra spela",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "Eru myndir annarra spela sjáanlegar í myndatöku GUI",
   "config.immersive_paintings.common.automaticImageResizing": "Sjálfvirk myndastærðarbreyting",

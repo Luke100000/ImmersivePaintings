@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "Ĉu entoj povas kolizi kun pentraĵoj",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "Nur ludantoj povas detrui pentraĵojn",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "Nur rektaj atakoj de ludantoj povas damaĝi pentraĵojn kaj grafition.",
+  "config.immersive_paintings.common.protectFromAdventureMode": "Protekto kontraŭ aventur-reĝimo",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "Ludantoj en aventur-reĝimo ne povas redakti aŭ detrui pentraĵojn kaj grafition.",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "Montru la Pentraĵojn de Aliaj Ludantoj",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "Ĉu la pentraĵoj de aliaj ludantoj estas videblaj en la pentraĵa redakta GUI",
   "config.immersive_paintings.common.automaticImageResizing": "Aŭtomata Bildo Grandigo",

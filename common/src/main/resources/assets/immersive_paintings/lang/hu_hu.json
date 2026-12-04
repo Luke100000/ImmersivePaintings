@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "Az entitások összeütközhetnek a festményekkel",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "Csak a játékosok tudják tönkretenni a festményeket",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "Csak a játékosok közvetlen támadásai okozhatnak kárt a festményeken és a graffitikben",
+  "config.immersive_paintings.common.protectFromAdventureMode": "Védelem az „Adventure Mode” ellen",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "A kalandmódban játszó játékosok nem szerkeszthetik és nem semmisíthetik meg a festményeket és a graffitiket",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "Más játékosok festményeinek megjelenítése",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "Láthatóak-e más játékosok festményei a festményszerkesztő GUI-ban?",
   "config.immersive_paintings.common.automaticImageResizing": "Automatikus képátméretezés",

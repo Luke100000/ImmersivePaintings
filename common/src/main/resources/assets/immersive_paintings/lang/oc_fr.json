@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "Los entitats pòden colidir amb los paintings",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "Solament los jogaires pòdon destrusir las pinturas",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "Solament los atacs dirèctes dels jogaires pòdon damatjar las pinturas e los grafitis.",
+  "config.immersive_paintings.common.protectFromAdventureMode": "Protegi de la mòda aventura",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "Los jogaires en mòde aventura pòdon pas editar ni destrusir las pinturas e los grafitis.",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "Mostrar los paintings dels autres jogaires",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "Los paintings dels autres jogaires son visibles dins lo GUI d’edicion dels paintings",
   "config.immersive_paintings.common.automaticImageResizing": "Redimensionament Automatic d'Imatges",

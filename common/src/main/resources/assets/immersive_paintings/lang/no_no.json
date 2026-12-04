@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "Kan objekter kollidere med maling",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "Kun spillere kan ødelegge maling",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "Kun direkte spilleres angrep kan skade malerier og graffiti",
+  "config.immersive_paintings.common.protectFromAdventureMode": "Beskytt mot eventyrmodus",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "Spillere i eventyrmodus kan ikke redigere eller ødelegge malerier og graffiti",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "Vis andre Spilleres Malinger",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "Er andre spilleres malerier synlig i maleriets redigering GUI",
   "config.immersive_paintings.common.automaticImageResizing": "Automatisk bildeskalering",
