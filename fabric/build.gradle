@@ -20,6 +20,7 @@ dependencies {
         // It only impacts dev testing and shouldn't be an issue for a release
         exclude group: "me.lucko", module: "fabric-permissions-api"
     }
+    include(implementation("me.lucko:fabric-permissions-api:${fabric_permissions_api_version}"))
 
     // Third Party Dependencies
     include(implementation("com.twelvemonkeys.common:common-lang:${webp_version}"))

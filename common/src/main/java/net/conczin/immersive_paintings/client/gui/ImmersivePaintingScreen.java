@@ -31,9 +31,6 @@ import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
-import net.minecraft.server.permissions.Permission;
-import net.minecraft.server.permissions.PermissionLevel;
-import net.minecraft.server.permissions.Permissions;
 import net.minecraft.util.FormattedCharSequence;
 import org.joml.Matrix3x2fStack;
 
@@ -222,11 +219,11 @@ public class ImmersivePaintingScreen extends Screen {
             b.add(Page.YOURS);
             b.add(Page.DATAPACKS);
 
-            if ((Config.COMMON.showOtherPlayersPaintings && Config.CLIENT.showOtherPlayersPaintings) || isOp()) {
+            if ((Config.COMMON.showOtherPlayersPaintings && Config.CLIENT.showOtherPlayersPaintings) || ClientPaintingManager.canModerate()) {
                 b.add(Page.PLAYERS);
             }
 
-            if (canUploadPainting()) {
+            if (ClientPaintingManager.canUpload()) {
                 b.add(Page.NEW);
             }
             b.add(Page.FRAME);
@@ -771,7 +768,7 @@ public class ImmersivePaintingScreen extends Screen {
                             tooltip.add(Component.translatable("immersive_paintings.gui.nsfw").withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
                         }
 
-                        if (page == Page.YOURS || page == Page.PLAYERS && isOp()) {
+                        if (page == Page.YOURS || page == Page.PLAYERS && ClientPaintingManager.canModerate()) {
                             tooltip.add(Component.translatable("immersive_paintings.gui.right_click_to_modify").withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GRAY));
                         }
                     });
@@ -789,7 +786,7 @@ public class ImmersivePaintingScreen extends Screen {
                                 }
                             },
                             sender -> {
-                                if (page == Page.YOURS || page == Page.PLAYERS && isOp()) {
+                                if (page == Page.YOURS || page == Page.PLAYERS && ClientPaintingManager.canModerate()) {
                                     selectedPainting = identifier;
                                     editReturnPage = page;
                                     setPage(Page.EDIT);
@@ -873,7 +870,7 @@ public class ImmersivePaintingScreen extends Screen {
                     Painting p = e.getValue();
                     return (
                                    (page == Page.YOURS && !p.is(Painting.Type.DATAPACK) && p.authorUUID().equals(uuid)) ||
-                                   (page == Page.PLAYERS && !p.is(Painting.Type.DATAPACK) && (!p.has(Painting.Flag.HIDDEN) || isOp()) && (!p.has(Painting.Flag.NSFW) || Config.CLIENT.showNSFWPaintings || isOp())) ||
+                                   (page == Page.PLAYERS && !p.is(Painting.Type.DATAPACK) && (!p.has(Painting.Flag.HIDDEN) || ClientPaintingManager.canModerate()) && (!p.has(Painting.Flag.NSFW) || Config.CLIENT.showNSFWPaintings || ClientPaintingManager.canModerate())) ||
                                    (page == Page.DATAPACKS && p.is(Painting.Type.DATAPACK))
                            ) &&
                            p.has(Painting.Flag.GRAFFITI) == entity.isGraffiti() &&
@@ -894,19 +891,6 @@ public class ImmersivePaintingScreen extends Screen {
         NetworkHandler.Client.sendToServer(new PaintingEditPayload(entity.getUUID(), Map.of(
                 PaintingEditPayload.Option.DEPTH_OFFSET, Integer.toString(entity.getDepthOffset())
         )));
-    }
-
-    private boolean isOp() {
-        LocalPlayer player = Minecraft.getInstance().player;
-        if (player == null) return false;
-        return player.permissions().hasPermission(Permissions.COMMANDS_OWNER);
-    }
-
-    private static boolean canUploadPainting() {
-        LocalPlayer player = Minecraft.getInstance().player;
-        if (player == null) return false;
-        PermissionLevel level = PermissionLevel.byId(Config.COMMON.uploadPermissionLevel);
-        return level == PermissionLevel.ALL || player.permissions().hasPermission(new Permission.HasCommandLevel(level));
     }
 
     private void setSelectionPage(int p) {

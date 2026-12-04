@@ -7,8 +7,6 @@ import net.conczin.immersive_paintings.util.ImageManipulations;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.permissions.Permission;
-import net.minecraft.server.permissions.PermissionLevel;
 import org.jetbrains.annotations.Nullable;
 
 import java.awt.image.BufferedImage;
@@ -36,7 +34,7 @@ public class PaintingRegistration {
         int resolution = painting.resolution();
         String name = painting.name();
 
-        if (!player.permissions().hasPermission(new Permission.HasCommandLevel(PermissionLevel.byId(Config.COMMON.uploadPermissionLevel)))) {
+        if (!Permission.UPLOAD.check(player)) {
             onError.accept("no_permission");
             return null;
         }

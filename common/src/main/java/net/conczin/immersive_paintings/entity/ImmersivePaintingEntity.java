@@ -6,6 +6,8 @@ import net.conczin.immersive_paintings.Painting;
 import net.conczin.immersive_paintings.ServerPaintingManager;
 import net.conczin.immersive_paintings.client.gui.GuiWrapper;
 import net.conczin.immersive_paintings.compat.PaintingImports;
+import net.conczin.immersive_paintings.network.NetworkHandler;
+import net.conczin.immersive_paintings.network.payload.s2c.PermissionsPayload;
 import net.conczin.immersive_paintings.registry.Config;
 import net.conczin.immersive_paintings.registry.Entity;
 import net.conczin.immersive_paintings.registry.Item;
@@ -185,6 +187,7 @@ public class ImmersivePaintingEntity extends HangingEntity {
     public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
         if (isInvulnerableToBase(source)) return false;
         if (Config.COMMON.canOnlyBeDestroyedByPlayer && !(source.getDirectEntity() instanceof Player)) return false;
+        if (source.getEntity() instanceof Player player && !canBeModifiedBy(player)) return false;
 
         long gameTime = level.getGameTime();
         if (gameTime < wobbleUntil) {
@@ -211,9 +214,17 @@ public class ImmersivePaintingEntity extends HangingEntity {
         return Mth.sin(remaining * Mth.HALF_PI) * remaining * 0.2F;
     }
 
+    public static boolean canBeModifiedBy(Player player) {
+        return !player.isSpectator() && (player.mayBuild() || !Config.COMMON.protectFromAdventureMode);
+    }
+
     @Override
     public InteractionResult interact(Player player, InteractionHand hand, Vec3 location) {
-        if (!player.mayBuild()) return InteractionResult.PASS;
+        if (!canBeModifiedBy(player)) return InteractionResult.PASS;
+
+        if (player instanceof ServerPlayer serverPlayer) {
+            NetworkHandler.sendToClient(serverPlayer, PermissionsPayload.of(serverPlayer));
+        }
 
         if (player instanceof ServerPlayer serverPlayer && PaintingImports.interact(this, serverPlayer, hand)) {
             return InteractionResult.CONSUME;

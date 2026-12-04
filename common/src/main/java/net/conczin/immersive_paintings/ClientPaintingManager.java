@@ -32,6 +32,27 @@ public class ClientPaintingManager {
 
     private final static ExecutorService service = Executors.newFixedThreadPool(2);
 
+    private static boolean canUpload;
+    private static boolean canModerate;
+
+    /**
+     * @return whether the permissions changed
+     */
+    public static boolean setPermissions(boolean canUpload, boolean canModerate) {
+        boolean changed = ClientPaintingManager.canUpload != canUpload || ClientPaintingManager.canModerate != canModerate;
+        ClientPaintingManager.canUpload = canUpload;
+        ClientPaintingManager.canModerate = canModerate;
+        return changed;
+    }
+
+    public static boolean canUpload() {
+        return canUpload;
+    }
+
+    public static boolean canModerate() {
+        return canModerate;
+    }
+
     public static void newTexture(Identifier location, BufferedImage data) {
         Minecraft.getInstance().execute(() -> {
             NativeImage image = ImageManipulations.bufferedToNative(data);

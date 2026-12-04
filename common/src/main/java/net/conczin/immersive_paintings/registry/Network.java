@@ -19,6 +19,7 @@ public class Network {
         c.register(ImageResponsePayload.TYPE, ImageResponsePayload.STREAM_CODEC, false);
         c.register(PaintingSyncPayload.TYPE, PaintingSyncPayload.STREAM_CODEC, false);
         c.register(PaintingRegisterResponsePayload.TYPE, PaintingRegisterResponsePayload.STREAM_CODEC, false);
+        c.register(PermissionsPayload.TYPE, PermissionsPayload.STREAM_CODEC, false);
     }
 
     public interface Registrar {

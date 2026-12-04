@@ -1,14 +1,13 @@
 package net.conczin.immersive_paintings.network.payload.c2s;
 
 import net.conczin.immersive_paintings.ImmersivePaintings;
+import net.conczin.immersive_paintings.Permission;
 import net.conczin.immersive_paintings.network.SegmentManager;
 import net.conczin.immersive_paintings.network.payload.ImmersivePayload;
 import net.conczin.immersive_paintings.registry.Config;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.server.permissions.Permission;
-import net.minecraft.server.permissions.PermissionLevel;
 import net.minecraft.world.entity.player.Player;
 
 import java.awt.image.BufferedImage;
@@ -29,7 +28,7 @@ public record ImageUploadPayload(byte[] data, int segment, int totalSegments) im
 
     @Override
     public void handle(Player player, Runner runner) {
-        if (!player.permissions().hasPermission(new Permission.HasCommandLevel(PermissionLevel.byId(Config.COMMON.uploadPermissionLevel)))) return;
+        if (!Permission.UPLOAD.check(player)) return;
 
         String key = player.getStringUUID();
         byte[] data = data();

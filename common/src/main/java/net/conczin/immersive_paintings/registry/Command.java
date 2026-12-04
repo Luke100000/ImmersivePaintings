@@ -2,6 +2,7 @@ package net.conczin.immersive_paintings.registry;
 
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.conczin.immersive_paintings.Painting;
+import net.conczin.immersive_paintings.Permission;
 import net.conczin.immersive_paintings.ServerPaintingManager;
 import net.conczin.immersive_paintings.network.payload.c2s.PaintingDeletePayload;
 import net.conczin.immersive_paintings.util.PaintingArgumentType;
@@ -9,7 +10,6 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.server.permissions.Permissions;
 
 import java.util.Map;
 import java.util.Optional;
@@ -17,7 +17,7 @@ import java.util.function.Consumer;
 
 public class Command {
     private static final LiteralArgumentBuilder<CommandSourceStack> PAINTING_COMMAND = Commands.literal("immersive_paintings")
-        .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
+        .requires(source -> source.getPlayer() == null ? Permission.COMMAND.hasFallbackLevel(source.permissions()) : Permission.COMMAND.check(source.getPlayer()))
         .then(
             Commands.literal("delete").then(
                 Commands.argument("author", PaintingArgumentType.single())
