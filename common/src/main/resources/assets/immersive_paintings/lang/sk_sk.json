@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "Môžu sa entity zrážať s obrazmi",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "Obrazy môžu zničiť len hráči",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "Obrazom a graffiti môžu poškodiť iba priame útoky hráčov",
+  "config.immersive_paintings.common.protectFromAdventureMode": "Ochrana pred režimom dobrodružstva",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "Hráči v dobrodružnom režime nemôžu upravovať ani ničiť obrazy a graffiti",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "Zobraziť obrazy ostatných hráčov",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "Sú obrazy iných hráčov viditeľné v grafickom rozhraní na úpravu obrazov",
   "config.immersive_paintings.common.automaticImageResizing": "Automatická zmena veľkosti obrázkov",
