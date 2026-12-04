@@ -1,6 +1,7 @@
 # 0.8.2
 
 * Added permission nodes for LuckPerms and NeoForge Permissions
+* Added `protectFromAdventureMode`, preventing adventure mode players from editing and destroying paintings
 
 # 0.8.1
 

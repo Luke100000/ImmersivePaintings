@@ -19,6 +19,7 @@ public class CommonConfig extends Config {
     public boolean requireSolidSupport = true;
     public boolean paintingsHaveCollision = false;
     public boolean canOnlyBeDestroyedByPlayer = false;
+    public boolean protectFromAdventureMode = false;
     public boolean showOtherPlayersPaintings = true;
     public boolean automaticImageResizing = false;
     public boolean enableBundledPaintings = true;

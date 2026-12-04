@@ -34,7 +34,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameRules;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.DiodeBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -185,6 +184,7 @@ public class ImmersivePaintingEntity extends HangingEntity {
     public boolean hurt(DamageSource source, float amount) {
         if (isInvulnerableTo(source)) return false;
         if (Configs.COMMON.canOnlyBeDestroyedByPlayer && !(source.getDirectEntity() instanceof Player)) return false;
+        if (source.getEntity() instanceof Player player && !canBeModifiedBy(player)) return false;
 
         if (!level().isClientSide) {
             long gameTime = level().getGameTime();
@@ -214,9 +214,13 @@ public class ImmersivePaintingEntity extends HangingEntity {
         return Mth.sin(remaining * Mth.HALF_PI) * remaining * 0.2F;
     }
 
+    public static boolean canBeModifiedBy(Player player) {
+        return !player.isSpectator() && (player.mayBuild() || !Configs.COMMON.protectFromAdventureMode);
+    }
+
     @Override
     public InteractionResult interact(Player player, InteractionHand hand) {
-        if (player instanceof ServerPlayer serverPlayer && serverPlayer.gameMode.getGameModeForPlayer() != GameType.ADVENTURE) {
+        if (player instanceof ServerPlayer serverPlayer && canBeModifiedBy(serverPlayer)) {
             if (!PaintingImports.interact(this, serverPlayer, hand)) {
                 CommonConfig config = Configs.COMMON;
                 NetworkHandler.sendToClient(serverPlayer, new OpenGuiPayload(
