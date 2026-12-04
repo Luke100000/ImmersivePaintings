@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "エンティティが絵画と衝突することができます。",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "プレイヤーのみペイントを破壊できます",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "直接攻撃のみ絵画や落書きにダメージを与える",
+  "config.immersive_paintings.common.protectFromAdventureMode": "アドベンチャーモードから保護",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "アドベンチャーモードのプレイヤーは絵画や落書きを編集または破壊することはできません",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "他のプレイヤーの絵を表示",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "他のプレイヤーの絵画はペイント編集GUIに表示されます。",
   "config.immersive_paintings.common.automaticImageResizing": "画像の自動サイズ変更",
