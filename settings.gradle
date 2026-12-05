@@ -1,5 +1,10 @@
 pluginManagement {
     repositories {
+        // Google's Maven Central mirror, as repo.maven.apache.org rate limits shared CI runners
+        maven {
+            name = 'MavenCentralMirror'
+            url = uri('https://maven-central.storage-download.googleapis.com/maven2/')
+        }
         gradlePluginPortal()
         mavenCentral()
         exclusiveContent {
