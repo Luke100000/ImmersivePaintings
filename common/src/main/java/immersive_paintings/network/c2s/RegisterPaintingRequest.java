@@ -15,6 +15,7 @@ import net.minecraft.nbt.NbtCompound;
 import net.minecraft.network.PacketByteBuf;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.Identifier;
+import org.apache.commons.lang3.StringUtils;
 
 import java.util.Map;
 import java.util.Objects;
@@ -41,21 +42,26 @@ public class RegisterPaintingRequest extends Message {
 
     @Override
     public void receive(PlayerEntity e) {
-        ByteImage image = UploadPaintingRequest.uploadedImages.remove(e.getUuidAsString());
+        register(e, UploadPaintingRequest.uploadedImages.remove(e.getUuidAsString()));
+    }
 
+    /**
+     * @return The new painting, or null if it was rejected.
+     */
+    public Identifier register(PlayerEntity e, ByteImage image) {
         if (!e.hasPermissionLevel(Config.getInstance().uploadPermissionLevel)) {
             error("no_permission", e, null);
-            return;
+            return null;
         }
 
         if (image == null) {
             error("image_load_failed", e, null);
-            return;
+            return null;
         }
 
         if (image.getWidth() > Config.getInstance().maxUserImageWidth || image.getHeight() > Config.getInstance().maxUserImageHeight) {
             error("too_large", e, null);
-            return;
+            return null;
         }
 
         String id = Utils.escapeString(e.getGameProfile().getName()) + "/" + Utils.escapeString(name);
@@ -66,13 +72,13 @@ public class RegisterPaintingRequest extends Message {
         long count = paintings.values().stream().filter(p -> p.author.equals(e.getGameProfile().getName())).count();
         if (count >= Config.getInstance().maxUserImages && !paintings.containsKey(identifier)) {
             error("limit_reached", e, null);
-            return;
+            return null;
         }
 
         NbtCompound nbt = this.painting;
 
         nbt.putString("author", e.getGameProfile().getName());
-        nbt.putString("name", name);
+        nbt.putString("name", StringUtils.left(name, 256));
         nbt.putBoolean("datapack", false);
 
         Painting painting = Painting.fromNbt(nbt);
@@ -80,7 +86,7 @@ public class RegisterPaintingRequest extends Message {
         // Same limits as in the editor
         if (painting.width < 1 || painting.width > 16 || painting.height < 1 || painting.height > 16) {
             error("too_large", e, null);
-            return;
+            return null;
         }
 
         painting.texture.image = image;
@@ -96,9 +102,10 @@ public class RegisterPaintingRequest extends Message {
         }
 
         error("", e, identifier);
+        return identifier;
     }
 
     private void error(String error, PlayerEntity e, Identifier i) {
-        NetworkHandler.sendToPlayer(new RegisterPaintingResponse(error, i), (ServerPlayerEntity)e);
+        NetworkHandler.sendToPlayer(new RegisterPaintingResponse(error, i), (ServerPlayerEntity) e);
     }
 }

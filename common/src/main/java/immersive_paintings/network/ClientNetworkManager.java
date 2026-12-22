@@ -86,6 +86,8 @@ public class ClientNetworkManager implements NetworkManager {
                 screen.setPage(ImmersivePaintingScreen.Page.CREATE);
                 screen.setError(Text.translatable("immersive_paintings.error." + response.error));
             }
+        } else if (!response.error.isEmpty()) {
+            MinecraftClient.getInstance().inGameHud.setOverlayMessage(Text.translatable("immersive_paintings.error." + response.error), false);
         }
     }
 }

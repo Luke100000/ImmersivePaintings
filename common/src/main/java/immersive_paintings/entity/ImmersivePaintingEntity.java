@@ -127,19 +127,21 @@ public class ImmersivePaintingEntity extends AbstractImmersiveDecorationEntity {
 
     @Override
     public ActionResult interact(PlayerEntity player, Hand hand) {
-        if (player instanceof ServerPlayerEntity && canBeModifiedBy(player)) {
-            if (!XercaPaintCompat.interactWithPainting(this, player, hand)) {
-                Config config = Config.getInstance();
-                NetworkHandler.sendToPlayer(new OpenGuiRequest(
-                        OpenGuiRequest.Type.EDITOR, getId(),
-                        config.minPaintingResolution, config.maxPaintingResolution,
-                        config.showOtherPlayersPaintings, config.uploadPermissionLevel
-                ), (ServerPlayerEntity) player);
-            }
-            return ActionResult.CONSUME;
-        } else {
+        if (!canBeModifiedBy(player)) {
             return ActionResult.PASS;
         }
+        if (player instanceof ServerPlayerEntity
+                && !XercaPaintCompat.interactWithPainting(this, player, Hand.MAIN_HAND)
+                && !XercaPaintCompat.interactWithPainting(this, player, Hand.OFF_HAND)) {
+            Config config = Config.getInstance();
+            NetworkHandler.sendToPlayer(new OpenGuiRequest(
+                    OpenGuiRequest.Type.EDITOR, getId(),
+                    config.minPaintingResolution, config.maxPaintingResolution,
+                    config.showOtherPlayersPaintings, config.uploadPermissionLevel
+            ), (ServerPlayerEntity) player);
+        }
+        // Also on the client, as it would use the held item otherwise
+        return ActionResult.CONSUME;
     }
 
     public boolean canBeModifiedBy(PlayerEntity player) {

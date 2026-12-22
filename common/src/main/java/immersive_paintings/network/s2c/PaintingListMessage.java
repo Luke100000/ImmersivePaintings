@@ -3,13 +3,13 @@ package immersive_paintings.network.s2c;
 import immersive_paintings.Main;
 import immersive_paintings.cobalt.network.Message;
 import immersive_paintings.resources.Painting;
-import immersive_paintings.resources.ServerPaintingManager;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.network.PacketByteBuf;
 import net.minecraft.util.Identifier;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class PaintingListMessage extends Message {
@@ -17,17 +17,14 @@ public class PaintingListMessage extends Message {
     private final boolean clear;
 
     public PaintingListMessage() {
-        //datapack paintings
-        for (Map.Entry<Identifier, Painting> entry : ServerPaintingManager.getDatapackPaintings().entrySet()) {
-            this.paintings.put(entry.getKey().toString(), entry.getValue().toNbt());
-        }
-
-        //custom paintings
-        for (Map.Entry<Identifier, Painting> entry : ServerPaintingManager.get().getCustomServerPaintings().entrySet()) {
-            this.paintings.put(entry.getKey().toString(), entry.getValue().toNbt());
-        }
-
         clear = true;
+    }
+
+    public PaintingListMessage(List<Map.Entry<Identifier, Painting>> paintings) {
+        for (Map.Entry<Identifier, Painting> entry : paintings) {
+            this.paintings.put(entry.getKey().toString(), entry.getValue().toNbt());
+        }
+        clear = false;
     }
 
     @Override

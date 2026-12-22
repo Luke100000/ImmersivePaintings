@@ -5,7 +5,11 @@
 * Fixed crashes after a failed image load or upload
 * Fixed images sometimes not loading in singleplayer
 * Fixed uploads sometimes being applied to the wrong painting
+* Fixed Joy of Painting canvases not working on servers
+* Fixed held items being used when clicking on a painting
 * Fixed paintings not being overwritable when the image limit is reached
+* Fixed crash with several thousand paintings
+* Fixed config not being created if the config folder is missing
 * Fixed another memory leak
 * Fixed some screenshots not being selectable
 * Fixed search being case-sensitive
@@ -16,6 +20,7 @@
 * Fixed malformed datapack paintings breaking the whole datapack reload
 * Fixed a security issue with manipulated painting data
 * Show error message on invalid URLs
+* Support larger and glass Joy of Painting canvases
 
 # 0.6.13
 

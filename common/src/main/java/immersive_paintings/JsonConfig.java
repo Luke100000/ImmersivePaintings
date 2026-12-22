@@ -25,6 +25,8 @@ public class JsonConfig {
     }
 
     public void save() {
+        //noinspection ResultOfMethodCallIgnored
+        getConfigFile().getParentFile().mkdirs();
         try (FileWriter writer = new FileWriter(getConfigFile())) {
             version = getVersion();
             writer.write(toJsonString());
