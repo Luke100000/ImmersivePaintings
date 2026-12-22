@@ -1,5 +1,6 @@
 package immersive_paintings.network;
 
+import immersive_paintings.Main;
 import immersive_paintings.cobalt.network.Message;
 import immersive_paintings.resources.ByteImage;
 import net.minecraft.entity.player.PlayerEntity;
@@ -46,10 +47,17 @@ public abstract class SegmentedPaintingMessage extends Message {
     public void receive(PlayerEntity e) {
         String i = getIdentifier(e);
 
+        // Drop leftovers of a previous transfer that never finished
+        if (segment == 0) {
+            buffer.remove(i);
+        }
+
         List<byte[]> byteBuffer = buffer.computeIfAbsent(i, k -> new LinkedList<>());
         byteBuffer.add(data);
 
         if (segment + 1 == totalSegments) {
+            buffer.remove(i);
+
             ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
             for (byte[] b : byteBuffer) {
                 try {
@@ -62,9 +70,8 @@ public abstract class SegmentedPaintingMessage extends Message {
                 ByteImage image = ByteImage.read(outputStream.toByteArray());
                 process(e, image);
             } catch (IOException ex) {
-                throw new RuntimeException(ex);
+                Main.LOGGER.error("Failed to read painting image {}", i, ex);
             }
-            buffer.remove(i);
         }
     }
 }

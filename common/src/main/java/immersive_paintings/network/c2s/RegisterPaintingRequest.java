@@ -40,10 +40,15 @@ public class RegisterPaintingRequest extends Message {
 
     @Override
     public void receive(PlayerEntity e) {
-        ByteImage image = UploadPaintingRequest.uploadedImages.get(e.getUuidAsString());
+        ByteImage image = UploadPaintingRequest.uploadedImages.remove(e.getUuidAsString());
 
         if (!e.hasPermissionLevel(Config.getInstance().uploadPermissionLevel)) {
             error("no_permission", e, null);
+            return;
+        }
+
+        if (image == null) {
+            error("image_load_failed", e, null);
             return;
         }
 

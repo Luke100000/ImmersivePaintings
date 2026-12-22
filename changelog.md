@@ -1,3 +1,7 @@
+# 0.6.14
+
+* Fixed uploading remining broken after an unsuccessful one
+
 # 0.6.13
 
 * Fixed memory leak

@@ -376,6 +376,8 @@ public class ImmersivePaintingScreen extends Screen {
                 // Save
                 addDrawableChild(new DefaultButtonWidget(width / 2 + 5, height / 2 + 75, 80, 20, Text.translatable("immersive_paintings.save"),
                         v -> {
+                            clearError();
+
                             Utils.processByteArrayInChunks(pixelatedImage.encode(), (ints, split, splits) -> LazyNetworkManager.sendToServer(new UploadPaintingRequest(ints, split, splits)));
 
                             LazyNetworkManager.sendToServer(new RegisterPaintingRequest(currentImageName, new Painting(
