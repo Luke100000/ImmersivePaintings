@@ -4,6 +4,7 @@ import immersive_paintings.Main;
 import immersive_paintings.cobalt.network.Message;
 import immersive_paintings.cobalt.network.NetworkHandler;
 import immersive_paintings.network.s2c.PaintingListMessage;
+import immersive_paintings.resources.Painting;
 import immersive_paintings.resources.ServerPaintingManager;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.network.PacketByteBuf;
@@ -32,7 +33,13 @@ public class PaintingDeleteRequest extends Message {
     public void receive(PlayerEntity e) {
         Identifier identifier = new Identifier(this.identifier);
 
-        if (ServerPaintingManager.get().getCustomServerPaintings().get(identifier).author.equals(e.getGameProfile().getName()) || e.hasPermissionLevel(4)) {
+        Painting painting = ServerPaintingManager.get().getCustomServerPaintings().get(identifier);
+        if (painting == null) {
+            // Already deleted
+            return;
+        }
+
+        if (painting.author.equals(e.getGameProfile().getName()) || e.hasPermissionLevel(4)) {
             Main.LOGGER.info(String.format("Player %s deleted painting %s.", e, identifier));
         } else {
             Main.LOGGER.warn(String.format("Player %s tried to delete an image they do not own.", e));

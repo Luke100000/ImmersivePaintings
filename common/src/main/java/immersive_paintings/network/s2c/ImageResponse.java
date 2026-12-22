@@ -34,6 +34,11 @@ public class ImageResponse extends SegmentedPaintingMessage {
     @Override
     protected void process(PlayerEntity e, ByteImage image) {
         Painting painting = ClientPaintingManager.getPaintings().get(new Identifier(identifier));
+        if (painting == null) {
+            // Deleted while the image was still loading
+            return;
+        }
+
         Painting.Texture texture = painting.getTexture(type);
         texture.image = image;
         ClientPaintingManager.registerImage(texture);

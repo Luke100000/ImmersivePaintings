@@ -3,6 +3,7 @@ package immersive_paintings.network;
 import immersive_paintings.Config;
 import immersive_paintings.cobalt.network.Message;
 import immersive_paintings.cobalt.network.NetworkHandler;
+import net.minecraft.client.MinecraftClient;
 import net.minecraft.server.network.ServerPlayerEntity;
 
 import java.util.LinkedList;
@@ -24,6 +25,12 @@ public class LazyNetworkManager {
     }
 
     public static void tickClient() {
+        // Sending without a connection crashes, and leftovers must not reach the next server
+        if (MinecraftClient.getInstance().getNetworkHandler() == null) {
+            serverQueue.clear();
+            return;
+        }
+
         cooldownClient = Math.max(cooldownClient - 1.0, 0.0);
         while (!serverQueue.isEmpty() && cooldownClient < 1.0) {
             LazyPacket packet = serverQueue.remove(0);
@@ -33,6 +40,8 @@ public class LazyNetworkManager {
     }
 
     public static void tickServer() {
+        clientQueue.removeIf(packet -> packet.player.isDisconnected());
+
         cooldownServer = Math.max(cooldownServer - 1.0, 0.0);
         while (!clientQueue.isEmpty() && cooldownServer < 1.0) {
             LazyPacket packet = clientQueue.remove(0);

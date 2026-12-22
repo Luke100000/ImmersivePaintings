@@ -21,7 +21,7 @@ public class PaintingModifyRequest extends PaintingDataMessage {
     @Override
     public void receive(PlayerEntity e) {
         Entity entity = e.getWorld().getEntityById(getEntityId());
-        if (entity instanceof ImmersivePaintingEntity painting) {
+        if (entity instanceof ImmersivePaintingEntity painting && painting.canBeModifiedBy(e)) {
             painting.setMotive(getMotive());
             painting.setFrame(getFrame());
             painting.setMaterial(getMaterial());

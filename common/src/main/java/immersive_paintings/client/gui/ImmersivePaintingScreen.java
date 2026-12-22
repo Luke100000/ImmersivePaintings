@@ -50,6 +50,7 @@ public class ImmersivePaintingScreen extends Screen {
     final int uploadPermissionLevel;
 
     public final ImmersivePaintingEntity entity;
+    public String uploadedHash;
 
     private String filteredString = "";
     private int filteredResolution = 0;
@@ -77,7 +78,7 @@ public class ImmersivePaintingScreen extends Screen {
     private boolean shouldReProcess;
     private static volatile boolean shouldUpload;
 
-    final ExecutorService service = Executors.newFixedThreadPool(1);
+    static final ExecutorService service = Executors.newFixedThreadPool(1);
 
     public ImmersivePaintingScreen(int entityId, int minResolution, int maxResolution, boolean showOtherPlayersPaintings, int uploadPermissionLevel) {
         super(Text.translatable("item.immersive_paintings.painting"));
@@ -92,10 +93,6 @@ public class ImmersivePaintingScreen extends Screen {
             entity = painting;
         } else {
             entity = null;
-        }
-
-        if (entity == null) {
-            close();
         }
     }
 
@@ -243,7 +240,11 @@ public class ImmersivePaintingScreen extends Screen {
                         Text.literal("URL")));
                 textFieldWidget.setMaxLength(1024);
 
-                addDrawableChild(new DefaultButtonWidget(width / 2 - 50, height / 2 - 15, 100, 20, Text.translatable("immersive_paintings.load"), sender -> loadImage(textFieldWidget.getText())));
+                addDrawableChild(new DefaultButtonWidget(width / 2 - 50, height / 2 - 15, 100, 20, Text.translatable("immersive_paintings.load"), sender -> {
+                    if (!loadImage(textFieldWidget.getText())) {
+                        setError(Text.translatable("immersive_paintings.error.image_load_failed"));
+                    }
+                }));
 
                 //screenshots
                 rebuildScreenshots();
@@ -380,14 +381,16 @@ public class ImmersivePaintingScreen extends Screen {
 
                             Utils.processByteArrayInChunks(pixelatedImage.encode(), (ints, split, splits) -> LazyNetworkManager.sendToServer(new UploadPaintingRequest(ints, split, splits)));
 
-                            LazyNetworkManager.sendToServer(new RegisterPaintingRequest(currentImageName, new Painting(
+                            Painting painting = new Painting(
                                     pixelatedImage,
                                     settings.width,
                                     settings.height,
                                     settings.resolution,
                                     settings.hidden,
                                     entity.isGraffiti()
-                            )));
+                            );
+                            uploadedHash = painting.texture.hash;
+                            LazyNetworkManager.sendToServer(new RegisterPaintingRequest(currentImageName, painting));
 
                             setPage(Page.LOADING);
                         }));
@@ -629,8 +632,9 @@ public class ImmersivePaintingScreen extends Screen {
                 Painting painting = new Painting(null, 16, 16, 16, false, entity.isGraffiti());
                 paintingWidgetList.add(addDrawableChild(new PaintingWidget(painting.thumbnail, (width / 2 + (x - SCREENSHOTS_PER_PAGE / 2) * 68) - 32, height / 2 + 15, 64, 48,
                         b -> {
-                            currentImage = ((PaintingWidget) b).thumbnail.image;
-                            if (currentImage != null) {
+                            ByteImage image = ((PaintingWidget) b).thumbnail.image;
+                            if (image != null) {
+                                currentImage = image;
                                 currentImagePixelZoomCache = -1;
                                 currentImageName = file.getName();
                                 settings = new PixelatorSettings(currentImage, maxResolution);
@@ -661,6 +665,11 @@ public class ImmersivePaintingScreen extends Screen {
     }
 
     public void setPage(Page page) {
+        // No image to edit, e.g. when the screen was reopened during an upload
+        if (page == Page.CREATE && settings == null) {
+            return;
+        }
+
         if (page != this.page) {
             clearSearch();
         }
@@ -689,7 +698,7 @@ public class ImmersivePaintingScreen extends Screen {
                 .filter(v -> page != Page.YOURS || Objects.equals(v.getValue().author, playerName) && !v.getValue().datapack)
                 .filter(v -> page != Page.PLAYERS || !v.getValue().datapack && (!v.getValue().hidden || isOp()))
                 .filter(v -> page != Page.DATAPACKS || v.getValue().datapack)
-                .filter(v -> v.getKey().toString().contains(filteredString))
+                .filter(v -> v.getKey().toString().contains(filteredString.toLowerCase(Locale.ROOT)))
                 .filter(v -> filteredResolution == 0 || v.getValue().resolution == filteredResolution)
                 .filter(v -> filteredWidth == 0 || v.getValue().width == filteredWidth)
                 .filter(v -> filteredHeight == 0 || v.getValue().height == filteredHeight)
@@ -727,7 +736,7 @@ public class ImmersivePaintingScreen extends Screen {
     }
 
     private int getScreenshotMaxPages() {
-        return (int) Math.ceil(screenshots.size() / 8.0);
+        return (int) Math.ceil(screenshots.size() / (double) SCREENSHOTS_PER_PAGE);
     }
 
     @Override
@@ -749,9 +758,10 @@ public class ImmersivePaintingScreen extends Screen {
     }
 
     private boolean loadImage(String path) {
-        currentImage = loadImage(path, Main.locate("temp"));
-        currentImagePixelZoomCache = -1;
-        if (currentImage != null) {
+        ByteImage image = loadImage(path, Main.locate("temp"));
+        if (image != null) {
+            currentImage = image;
+            currentImagePixelZoomCache = -1;
             currentImageName = toFileName(path);
             settings = new PixelatorSettings(currentImage, maxResolution);
             setPage(Page.CREATE);

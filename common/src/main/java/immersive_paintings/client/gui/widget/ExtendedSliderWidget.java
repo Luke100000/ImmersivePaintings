@@ -35,7 +35,7 @@ public abstract class ExtendedSliderWidget<T> extends SliderWidget {
     @Override
     protected void applyValue() {
         T v = getValue();
-        if (v != oldValue) {
+        if (!v.equals(oldValue)) {
             oldValue = v;
             onApplyValue.accept(v);
         }

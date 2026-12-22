@@ -51,7 +51,7 @@ public class JsonConfig {
                 config.save();
                 return config;
             } catch (Exception e) {
-                LOGGER.error("Failed to load Immersive Armors config! Default config is used for now. Delete the file to reset.");
+                LOGGER.error("Failed to load Immersive Paintings config! Default config is used for now. Delete the file to reset.");
                 LOGGER.error(e);
                 return new Config();
             }

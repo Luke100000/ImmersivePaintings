@@ -8,17 +8,18 @@ import net.minecraft.network.PacketByteBuf;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
-import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 public abstract class SegmentedPaintingMessage extends Message {
     private final byte[] data;
     private final int segment;
     private final int totalSegments;
 
-    private static final Map<String, List<byte[]>> buffer = new HashMap<>();
+    // Shared by the client and server thread in singleplayer
+    private static final Map<String, List<byte[]>> buffer = new ConcurrentHashMap<>();
 
     public SegmentedPaintingMessage(byte[] data, int segment, int totalSegments) {
         this.data = data;

@@ -18,12 +18,16 @@ import net.minecraftforge.fml.common.Mod;
 public class EventBus {
     @SubscribeEvent
     public static void onServerTick(TickEvent.ServerTickEvent event) {
-        LazyNetworkManager.tickServer();
+        if (event.phase == TickEvent.Phase.START) {
+            LazyNetworkManager.tickServer();
+        }
     }
 
     @SubscribeEvent
     public static void onClientTick(TickEvent.ClientTickEvent event) {
-        LazyNetworkManager.tickClient();
+        if (event.phase == TickEvent.Phase.START) {
+            LazyNetworkManager.tickClient();
+        }
     }
 
     @SubscribeEvent

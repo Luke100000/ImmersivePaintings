@@ -32,8 +32,7 @@ public class ObjectLoader extends SinglePreparationResourceReloader<Map<Identifi
     protected void apply(Map<Identifier, Resource> o, ResourceManager manager, Profiler profiler) {
         objects.clear();
         o.forEach((id, res) -> {
-            try {
-                InputStream stream = res.getInputStream();
+            try (InputStream stream = res.getInputStream()) {
                 ArrayList<Face> faces = new Builder(new BufferedReader(new InputStreamReader(stream))).faces;
                 Identifier newId = new Identifier(id.getNamespace(), id.getPath());
                 objects.put(newId, faces);

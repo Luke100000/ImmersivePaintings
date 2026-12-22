@@ -2,6 +2,7 @@ package immersive_paintings.resources;
 
 import immersive_paintings.Config;
 import immersive_paintings.Main;
+import immersive_paintings.util.Utils;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.resource.Resource;
 import net.minecraft.util.Identifier;
@@ -88,7 +89,7 @@ public final class Painting {
         boolean datapack = nbt.getBoolean("datapack");
         boolean hidden = nbt.getBoolean("hidden");
         boolean graffiti = nbt.getBoolean("graffiti");
-        String hash = nbt.getString("hash");
+        String hash = Utils.escapeString(nbt.getString("hash"));
         return new Painting(null, width, height, resolution, name, author, datapack, hidden, graffiti, hash);
     }
 

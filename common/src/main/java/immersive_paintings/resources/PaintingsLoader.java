@@ -13,16 +13,13 @@ import org.slf4j.Logger;
 
 import java.io.BufferedReader;
 import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 
 public class PaintingsLoader extends SinglePreparationResourceReloader<Map<Identifier, Painting>> {
     private static final Logger LOGGER = LogUtils.getLogger();
-    private static final int FILE_SUFFIX_LENGTH = ".json".length();
+    private static final int FILE_SUFFIX_LENGTH = ".png".length();
     private final Gson gson = new GsonBuilder().create();
     final String dataType = "paintings";
 
@@ -44,9 +41,10 @@ public class PaintingsLoader extends SinglePreparationResourceReloader<Map<Ident
                 Painting painting;
                 Optional<Resource> resource = manager.getResource(jsonIdentifier);
                 if (resource.isPresent()) {
-                    InputStream inputStream = resource.get().getInputStream();
-                    BufferedReader reader = new BufferedReader(new InputStreamReader(inputStream, StandardCharsets.UTF_8));
-                    JsonObject jsonElement = Objects.requireNonNull(JsonHelper.deserialize(gson, reader, JsonElement.class)).getAsJsonObject();
+                    JsonObject jsonElement;
+                    try (BufferedReader reader = resource.get().getReader()) {
+                        jsonElement = Objects.requireNonNull(JsonHelper.deserialize(gson, reader, JsonElement.class)).getAsJsonObject();
+                    }
 
                     int width = JsonHelper.getInt(jsonElement, "width", 1);
                     int height = JsonHelper.getInt(jsonElement, "height", 1);
@@ -63,7 +61,7 @@ public class PaintingsLoader extends SinglePreparationResourceReloader<Map<Ident
                 painting.texture.resource = entry.getValue();
 
                 map.put(entry.getKey(), painting);
-            } catch (IllegalArgumentException | IOException | JsonParseException exception) {
+            } catch (IllegalArgumentException | IllegalStateException | IOException | JsonParseException exception) {
                 LOGGER.error("Couldn't load painting {} from {} ({})", imageIdentifier, entry.getKey(), exception);
             }
         }

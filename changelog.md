@@ -1,6 +1,21 @@
 # 0.6.14
 
-* Fixed uploading remining broken after an unsuccessful one
+* Fixed uploading remaining broken after an unsuccessful one
+* Fixed crash when leaving a world while uploading
+* Fixed crashes after a failed image load or upload
+* Fixed images sometimes not loading in singleplayer
+* Fixed uploads sometimes being applied to the wrong painting
+* Fixed paintings not being overwritable when the image limit is reached
+* Fixed another memory leak
+* Fixed some screenshots not being selectable
+* Fixed search being case-sensitive
+* Fixed paintings with non-latin names overwriting each other
+* Fixed missing permission checks when modifying paintings
+* Fixed broken slider labels in some languages
+* Fixed Forge ignoring the configured packet rate
+* Fixed malformed datapack paintings breaking the whole datapack reload
+* Fixed a security issue with manipulated painting data
+* Show error message on invalid URLs
 
 # 0.6.13
 

@@ -21,11 +21,16 @@ public class ClientNetworkManager implements NetworkManager {
     @Override
     public void handleOpenGuiRequest(OpenGuiRequest request) {
         if (request.gui == OpenGuiRequest.Type.EDITOR) {
-            MinecraftClient.getInstance().setScreen(new ImmersivePaintingScreen(
+            ImmersivePaintingScreen screen = new ImmersivePaintingScreen(
                     request.entity,
                     request.minResolution, request.maxResolution,
                     request.showOtherPlayersPaintings, request.uploadPermissionLevel
-            ));
+            );
+
+            // The painting might have been removed in the meantime
+            if (screen.entity != null) {
+                MinecraftClient.getInstance().setScreen(screen);
+            }
         }
     }
 
@@ -64,8 +69,11 @@ public class ClientNetworkManager implements NetworkManager {
     public void handleRegisterPaintingResponse(RegisterPaintingResponse response) {
         if (MinecraftClient.getInstance().currentScreen instanceof ImmersivePaintingScreen screen) {
             if (response.error.isEmpty()) {
-                if (screen.entity != null) {
-                    screen.entity.setMotive(new Identifier(response.identifier));
+                Identifier identifier = new Identifier(response.identifier);
+
+                // The upload might belong to a previously opened screen
+                if (ClientPaintingManager.getPainting(identifier).texture.hash.equals(screen.uploadedHash)) {
+                    screen.entity.setMotive(identifier);
                     NetworkHandler.sendToServer(new PaintingModifyRequest(screen.entity));
 
                     if (screen.entity.isGraffiti()) {

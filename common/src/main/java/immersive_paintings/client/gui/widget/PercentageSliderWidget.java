@@ -16,7 +16,7 @@ public class PercentageSliderWidget extends DoubleSliderWidget {
 
     @Override
     protected void updateMessage() {
-        setMessage(Text.translatable(text, (int)(getValue() * 100)));
+        setMessage(Text.translatable(text, Math.round(getValue() * 100)));
     }
 
     @Override

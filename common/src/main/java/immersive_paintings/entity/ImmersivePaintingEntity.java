@@ -24,7 +24,6 @@ import net.minecraft.util.Hand;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
-import net.minecraft.world.GameMode;
 import net.minecraft.world.GameRules;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
@@ -128,7 +127,7 @@ public class ImmersivePaintingEntity extends AbstractImmersiveDecorationEntity {
 
     @Override
     public ActionResult interact(PlayerEntity player, Hand hand) {
-        if (player instanceof ServerPlayerEntity serverPlayerEntity && serverPlayerEntity.interactionManager.getGameMode() != GameMode.ADVENTURE) {
+        if (player instanceof ServerPlayerEntity && canBeModifiedBy(player)) {
             if (!XercaPaintCompat.interactWithPainting(this, player, hand)) {
                 Config config = Config.getInstance();
                 NetworkHandler.sendToPlayer(new OpenGuiRequest(
@@ -141,6 +140,10 @@ public class ImmersivePaintingEntity extends AbstractImmersiveDecorationEntity {
         } else {
             return ActionResult.PASS;
         }
+    }
+
+    public boolean canBeModifiedBy(PlayerEntity player) {
+        return player.canModifyBlocks() && getWorld().canPlayerModifyAt(player, attachmentPos);
     }
 
     public Identifier getMotive() {
