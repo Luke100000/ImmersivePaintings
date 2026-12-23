@@ -38,7 +38,7 @@ public record PaintingEditPayload(UUID entityId, Map<Option, String> options) im
         runner.run(() -> {
             Entity entity = player.level().getEntity(entityId);
 
-            if (entity instanceof ImmersivePaintingEntity painting && ImmersivePaintingEntity.canBeModifiedBy(player) && player.isWithinEntityInteractionRange(painting, 1.0)) {
+            if (entity instanceof ImmersivePaintingEntity painting && painting.canBeModifiedBy(player) && player.isWithinEntityInteractionRange(painting, 1.0)) {
                 options.forEach((option, value) -> {
                     switch (option) {
                         case Option.MOTIVE:

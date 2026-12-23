@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "實體能否與繪畫碰撞",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "只有玩家才能破壞畫作",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "只有玩家直接攻擊才會對畫作和塗鴉造成損害",
+  "config.immersive_paintings.common.protectFromAdventureMode": "防止進入冒險模式",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "在冒險模式中，玩家無法編輯或破壞畫作和塗鴉",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "顯示其他玩家的畫作",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "在繪圖編輯 GUI 中，其他玩家的繪圖是否可見",
   "config.immersive_paintings.common.automaticImageResizing": "自動調整影像大小",

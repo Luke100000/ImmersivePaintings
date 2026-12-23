@@ -18,6 +18,11 @@ public class SegmentManager {
     }
 
     public synchronized Optional<BufferedImage> handleSegmentedPayload(String key, byte[] data, int segment, int totalSegments, int maxBytes, int maxWidth, int maxHeight) {
+        // Drop leftovers of a previous transfer that never finished
+        if (segment == 0) {
+            buffer.remove(key);
+        }
+
         ByteArrayOutputStream byteBuffer = buffer.computeIfAbsent(key, k -> new ByteArrayOutputStream());
         if (segment < 0 || totalSegments < 1 || segment >= totalSegments || byteBuffer.size() > maxBytes - data.length) {
             buffer.remove(key);

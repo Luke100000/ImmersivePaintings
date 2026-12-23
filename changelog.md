@@ -1,3 +1,24 @@
+# 0.8.3
+
+* Fixed crash when leaving a world while uploading
+* Fixed crash when an upload fails after reopening the screen
+* Fixed uploads sometimes being applied to the wrong painting
+* Fixed broken images after losing the connection while loading them
+* Fixed held items being used when clicking on a painting
+* Fixed search not finding paintings by name
+* Fixed search box appearing empty while the last search was still active
+* Fixed existing paintings not being reusable when the image limit is reached
+* Fixed spawn protection being ignored when editing paintings
+* Fixed malformed datapack paintings breaking the whole datapack reload
+* Fixed untitled Joy of Painting canvases creating a new painting on every click
+* Fixed Joy of Painting canvases changing their owner when imported by another player
+* Fixed Joy of Painting canvases on graffiti missing in the graffiti list
+* Fixed another memory leak when rejoining a server
+* Fixed broken slider labels in some languages
+* Show error message on invalid URLs
+* Support all Joy of Painting canvas sizes, also in the off hand
+* Show photos exported by Exposure next to the screenshots, newest first
+
 # 0.8.2
 
 * Added permission nodes for LuckPerms and NeoForge Permissions
@@ -65,6 +86,57 @@
 # 0.7.0
 
 * Updated to Minecraft 1.21 (Thanks turtletowerz!)
+
+# 0.6.14
+
+* Fixed uploading remaining broken after an unsuccessful one
+* Fixed crash when leaving a world while uploading
+* Fixed crashes after a failed image load or upload
+* Fixed images sometimes not loading in singleplayer
+* Fixed uploads sometimes being applied to the wrong painting
+* Fixed Joy of Painting canvases not working on servers
+* Fixed held items being used when clicking on a painting
+* Fixed paintings not being overwritable when the image limit is reached
+* Fixed crash with several thousand paintings
+* Fixed config not being created if the config folder is missing
+* Fixed another memory leak
+* Fixed some screenshots not being selectable
+* Fixed search being case-sensitive
+* Fixed paintings with non-latin names overwriting each other
+* Fixed missing permission checks when modifying paintings
+* Fixed broken slider labels in some languages
+* Fixed Forge ignoring the configured packet rate
+* Fixed malformed datapack paintings breaking the whole datapack reload
+* Fixed a security issue with manipulated painting data
+* Show error message on invalid URLs
+* Support larger and glass Joy of Painting canvases
+
+# 0.6.13
+
+* Fixed memory leak
+
+# 0.6.12
+
+* Fixed pixel art import issues
+* Fixed client desync on some painting placements
+* Show error message on invalid images
+
+# 0.6.11
+
+* Fixed incompat with BetsyRoss
+
+# 0.6.10
+
+* Fixed crash introduced in 0.6.9
+
+# 0.6.9
+
+* Fixed a crash on weird URLs on Windows
+* Fixed maxPaintingResolution lower than 32
+
+# 0.6.8
+
+* Ops can now bypass the hidden flag
 
 # 0.6.7
 

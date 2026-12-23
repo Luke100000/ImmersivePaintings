@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "Dapatkah entitas bertabrakan dengan lukisan",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "Hanya Para Pemain yang Dapat Menghancurkan Lukisan-lukisan",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "Hanya serangan langsung dari pemain yang dapat merusak lukisan dan grafiti",
+  "config.immersive_paintings.common.protectFromAdventureMode": "Lindungi dari Mode Petualangan",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "Pemain dalam mode petualangan tidak dapat mengedit atau menghancurkan lukisan dan grafiti",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "Tampilkan Lukisan Pemain Lain",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "Apakah lukisan pemain lain terlihat di GUI edit lukisan",
   "config.immersive_paintings.common.automaticImageResizing": "Pengubahan Ukuran Gambar Otomatis",

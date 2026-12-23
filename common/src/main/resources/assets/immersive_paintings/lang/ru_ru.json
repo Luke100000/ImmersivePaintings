@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "Могут ли сущности сталкиваться с картинами",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "Только игроки могут разрушать картины",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "Только атаки прямых игроков могут наносить урон картинам и граффити",
+  "config.immersive_paintings.common.protectFromAdventureMode": "Защитить от Приключений",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "Игроки в режиме приключений не могут редактировать или уничтожать картины и граффити",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "Показать картины другого игрока",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "Видимы ли картины других игроков в интерфейсе редактирования картины",
   "config.immersive_paintings.common.automaticImageResizing": "Автоматическое изменение размера изображения",

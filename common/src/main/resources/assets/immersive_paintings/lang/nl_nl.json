@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "Kan entiteiten botsen met schilderijen",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "Alleen spelers kunnen schilderijen vernietigen",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "Alleen directe aanvallen van spelers kunnen schilderijen en graffiti beschadigen",
+  "config.immersive_paintings.common.protectFromAdventureMode": "Bescherm tegen Avontuur Modus",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "Spelers in avonturenmodus kunnen schilderijen en graffiti niet bewerken of vernietigen",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "Toon andere spelers schilderijen",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "Zijn de schilderijen van een andere speler zichtbaar in de verfraaiing van de GUI",
   "config.immersive_paintings.common.automaticImageResizing": "Automatische afbeelding wijzigen",

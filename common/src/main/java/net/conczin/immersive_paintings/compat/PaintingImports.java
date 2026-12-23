@@ -22,7 +22,7 @@ public class PaintingImports {
             if (result == null) continue;
 
             Painting painting = new Painting(result.image().getWidth() / result.resolution(), result.image().getHeight() / result.resolution(),
-                    result.resolution(), result.name(), result.author(), player.getUUID(), result.type(), EnumSet.noneOf(Painting.Flag.class), "");
+                    result.resolution(), result.name(), result.author(), player.getUUID(), result.type(), entity.isGraffiti() ? EnumSet.of(Painting.Flag.GRAFFITI) : EnumSet.noneOf(Painting.Flag.class), "");
             Identifier identifier = PaintingRegistration.register(player, result.image(), painting,
                     error -> player.sendOverlayMessage(Component.translatable("immersive_paintings.error." + error)));
             if (identifier != null) {

@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "Can entities collide with paintin's",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "Only Players Can Destroy Paintings",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "Only direct player attacks can damage paintings and graffiti",
+  "config.immersive_paintings.common.protectFromAdventureMode": "Protect From Adventure Mode",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "Players in adventure mode can not edit or destroy paintings and graffiti",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "Show Other Player's Paintin's",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "Be other player's paintin's visible in the paintin' edit GUI",
   "config.immersive_paintings.common.automaticImageResizing": "Automatic Image Resizin'",

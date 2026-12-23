@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "آیا موجودیت‌ها می‌توانند با نقاشی‌ها برخورد کنند",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "تنها بازیکنان می‌توانند نقاشی‌ها را نابود کنند",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "فقط حملات مستقیم بازیکن می‌توانند به نقاشی‌ها و گرافیتی‌ها آسیب برسانند.",
+  "config.immersive_paintings.common.protectFromAdventureMode": "حفاظت از حالت ماجراجویی",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "بازیکنان در حالت ماجراجویی نمی‌توانند نقاشی‌ها و گرافیتی‌ها را ویرایش یا نابود کنند.",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "نقاشی‌های بازیکنان دیگر را نشان بده",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "آیا نقاشی‌های بازیکن دیگر در رابط ویرایش نقاشی قابل مشاهده‌اند",
   "config.immersive_paintings.common.automaticImageResizing": "تغییر اندازه خودکار تصاویر",
