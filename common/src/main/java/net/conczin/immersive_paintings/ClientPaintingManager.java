@@ -205,8 +205,11 @@ public class ClientPaintingManager {
 
             BufferedImage finalTarget = target;
             Minecraft.getInstance().execute(() -> {
-                ResourceLocation id = Minecraft.getInstance().getTextureManager().register(Main.MOD_ID + "/" + path, new DynamicTexture(ImageManipulations.bufferedToNative(finalTarget)));
-                mapping.put(realSize, id);
+                // Already registered when rejoining a server
+                if (!mapping.containsKey(realSize)) {
+                    ResourceLocation id = Minecraft.getInstance().getTextureManager().register(Main.MOD_ID + "/" + path, new DynamicTexture(ImageManipulations.bufferedToNative(finalTarget)));
+                    mapping.put(realSize, id);
+                }
 
                 if (size == Size.THUMBNAIL && Minecraft.getInstance().screen instanceof ImmersivePaintingScreen screen) {
                     screen.updateWidget(identifier);

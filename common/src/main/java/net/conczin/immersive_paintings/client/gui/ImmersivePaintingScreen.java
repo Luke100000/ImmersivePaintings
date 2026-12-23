@@ -514,7 +514,8 @@ public class ImmersivePaintingScreen extends Screen {
                 //search
                 EditBox editBox = addRenderableWidget(new EditBox(font, width / 2 - 65, height / 2 - 88, 130, 16, Component.translatable("immersive_paintings.gui.search")));
                 editBox.setMaxLength(64);
-                editBox.setSuggestion("search");
+                editBox.setValue(filteredString);
+                editBox.setSuggestion(filteredString.isEmpty() ? "search" : null);
                 editBox.setResponder(s -> {
                     filteredString = s;
                     updateSearch();
@@ -574,7 +575,8 @@ public class ImmersivePaintingScreen extends Screen {
                 //width
                 EditBox widthWidget = addRenderableWidget(new EditBox(font, width / 2 + 80, height / 2 - 88, 40, 16, Component.translatable("immersive_paintings.gui.filter_width")));
                 widthWidget.setMaxLength(2);
-                widthWidget.setSuggestion("width");
+                widthWidget.setValue(filteredWidth == 0 ? "" : String.valueOf(filteredWidth));
+                widthWidget.setSuggestion(filteredWidth == 0 ? "width" : null);
                 widthWidget.setResponder(s -> {
                     try {
                         filteredWidth = Integer.parseInt(s);
@@ -588,7 +590,8 @@ public class ImmersivePaintingScreen extends Screen {
                 //height
                 EditBox heightWidget = addRenderableWidget(new EditBox(font, width / 2 + 80 + 40, height / 2 - 88, 40, 16, Component.translatable("immersive_paintings.gui.filter_height")));
                 heightWidget.setMaxLength(2);
-                heightWidget.setSuggestion("height");
+                heightWidget.setValue(filteredHeight == 0 ? "" : String.valueOf(filteredHeight));
+                heightWidget.setSuggestion(filteredHeight == 0 ? "height" : null);
                 heightWidget.setResponder(s -> {
                     try {
                         filteredHeight = Integer.parseInt(s);

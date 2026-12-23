@@ -77,11 +77,18 @@ public class PaintingRegistration {
             painting = painting.withHash(hash);
             ResourceLocation identifier = painting.location();
 
-            // Reusing an existing painting is always fine
             MinecraftServer server = player.getServer();
             Map<ResourceLocation, Painting> paintings = ServerPaintingManager.getCustomPaintings(server);
+            Painting existing = paintings.get(identifier);
+
+            // Players importing the same canvas share the painting, it stays with the first one
+            if (existing != null && !existing.authorUUID().equals(player.getUUID())) {
+                return identifier;
+            }
+
+            // Reusing an existing painting is always fine
             long count = paintings.values().stream().filter(p -> p.authorUUID().equals(player.getUUID())).count();
-            if (count >= Configs.COMMON.maxUserImages && !paintings.containsKey(identifier)) {
+            if (count >= Configs.COMMON.maxUserImages && existing == null) {
                 onError.accept("limit_reached");
                 return null;
             }

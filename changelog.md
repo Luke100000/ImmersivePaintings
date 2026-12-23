@@ -6,11 +6,14 @@
 * Fixed broken images after losing the connection while loading them
 * Fixed held items being used when clicking on a painting
 * Fixed search not finding paintings by name
+* Fixed search box appearing empty while the last search was still active
 * Fixed existing paintings not being reusable when the image limit is reached
 * Fixed spawn protection being ignored when editing paintings
 * Fixed malformed datapack paintings breaking the whole datapack reload
 * Fixed untitled Joy of Painting canvases creating a new painting on every click
+* Fixed Joy of Painting canvases changing their owner when imported by another player
 * Fixed Joy of Painting canvases on graffiti missing in the graffiti list
+* Fixed another memory leak when rejoining a server
 * Fixed broken slider labels in some languages
 * Show error message on invalid URLs
 * Support all Joy of Painting canvas sizes, also in the off hand
