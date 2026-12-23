@@ -17,6 +17,7 @@
 * Fixed broken slider labels in some languages
 * Show error message on invalid URLs
 * Support all Joy of Painting canvas sizes, also in the off hand
+* Show photos exported by Exposure next to the screenshots, newest first
 
 # 0.8.2
 

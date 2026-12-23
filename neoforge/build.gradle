@@ -5,6 +5,21 @@ plugins {
 
 repositories {
     maven { url = "https://thedarkcolour.github.io/KotlinForForge/" }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'Modrinth'
+                url = 'https://api.modrinth.com/maven'
+            }
+        }
+        filter { includeGroup('maven.modrinth') }
+    }
+}
+
+// Mods for testing in the dev runs, not published as dependencies
+configurations {
+    localRuntime
+    runtimeClasspath.extendsFrom localRuntime
 }
 
 neoForge {
@@ -54,6 +69,8 @@ sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 dependencies {
     implementation "me.fzzyhmstrs:fzzy_config:${fzzy_config_version}+neoforge"
+
+    localRuntime "maven.modrinth:exposure:${exposure_version}"
 
     jarJar(implementation(additionalRuntimeClasspath("com.twelvemonkeys.common:common-lang:${webp_version}")))
     jarJar(implementation(additionalRuntimeClasspath("com.twelvemonkeys.common:common-image:${webp_version}")))

@@ -44,6 +44,7 @@ import java.util.*;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 public class ImmersivePaintingScreen extends Screen {
     private static final int SCREENSHOTS_PER_PAGE = 5;
@@ -113,18 +114,26 @@ public class ImmersivePaintingScreen extends Screen {
     protected void init() {
         super.init();
 
+        //reload screenshots and photos exported by Exposure, newest first
+        screenshots = Stream.of("screenshots", "exposures")
+                .flatMap(folder -> listFiles(new File(Minecraft.getInstance().gameDirectory, folder)))
+                .filter(file -> file.getName().endsWith(".png"))
+                .map(file -> Map.entry(file.lastModified(), file)) // Query the date only once per file
+                .sorted(Map.Entry.<Long, File>comparingByKey().reversed())
+                .map(Map.Entry::getValue)
+                .toList();
+
         if (page == null) {
             setPage(Page.DATAPACKS);
         } else {
             refreshPage();
         }
+    }
 
-        //reload screenshots
-        File file = new File(Minecraft.getInstance().gameDirectory, "screenshots");
-        File[] files = file.listFiles(v -> v.getName().endsWith(".png"));
-        if (files != null) {
-            screenshots = Arrays.stream(files).toList();
-        }
+    // Exposure groups photos in subfolders
+    private static Stream<File> listFiles(File file) {
+        File[] files = file.listFiles();
+        return files == null ? Stream.of(file) : Arrays.stream(files).flatMap(ImmersivePaintingScreen::listFiles);
     }
 
     @Override
