@@ -32,8 +32,7 @@ public class ObjectLoader extends SimplePreparableReloadListener<Map<ResourceLoc
     protected void apply(Map<ResourceLocation, Resource> o, ResourceManager manager, ProfilerFiller profiler) {
         objects.clear();
         o.forEach((id, res) -> {
-            try {
-                InputStream stream = res.open();
+            try (InputStream stream = res.open()) {
                 ArrayList<Face> faces = new Builder(new BufferedReader(new InputStreamReader(stream))).faces;
                 ResourceLocation newId = ResourceLocation.fromNamespaceAndPath(id.getNamespace(), id.getPath());
                 objects.put(newId, faces);

@@ -214,26 +214,28 @@ public class ImmersivePaintingEntity extends HangingEntity {
         return Mth.sin(remaining * Mth.HALF_PI) * remaining * 0.2F;
     }
 
-    public static boolean canBeModifiedBy(Player player) {
-        return !player.isSpectator() && (player.mayBuild() || !Configs.COMMON.protectFromAdventureMode);
+    public boolean canBeModifiedBy(Player player) {
+        return !player.isSpectator() && (player.mayBuild() || !Configs.COMMON.protectFromAdventureMode) && level().mayInteract(player, pos);
     }
 
     @Override
     public InteractionResult interact(Player player, InteractionHand hand) {
-        if (player instanceof ServerPlayer serverPlayer && canBeModifiedBy(serverPlayer)) {
-            if (!PaintingImports.interact(this, serverPlayer, hand)) {
-                CommonConfig config = Configs.COMMON;
-                NetworkHandler.sendToClient(serverPlayer, new OpenGuiPayload(
-                        OpenGuiPayload.GuiType.EDITOR, getId(),
-                        config.minPaintingResolution, config.maxPaintingResolution,
-                        config.showOtherPlayersPaintings,
-                        Permission.UPLOAD.check(serverPlayer), Permission.MODERATE.check(serverPlayer)
-                ));
-            }
-            return InteractionResult.CONSUME;
-        } else {
+        if (!canBeModifiedBy(player)) {
             return InteractionResult.PASS;
         }
+        if (player instanceof ServerPlayer serverPlayer
+                && !PaintingImports.interact(this, serverPlayer, InteractionHand.MAIN_HAND)
+                && !PaintingImports.interact(this, serverPlayer, InteractionHand.OFF_HAND)) {
+            CommonConfig config = Configs.COMMON;
+            NetworkHandler.sendToClient(serverPlayer, new OpenGuiPayload(
+                    OpenGuiPayload.GuiType.EDITOR, getId(),
+                    config.minPaintingResolution, config.maxPaintingResolution,
+                    config.showOtherPlayersPaintings,
+                    Permission.UPLOAD.check(serverPlayer), Permission.MODERATE.check(serverPlayer)
+            ));
+        }
+        // Also on the client, as it would use the held item otherwise
+        return InteractionResult.CONSUME;
     }
 
     @Override

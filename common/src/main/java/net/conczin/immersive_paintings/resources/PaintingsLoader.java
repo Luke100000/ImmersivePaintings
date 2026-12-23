@@ -16,9 +16,8 @@ import net.minecraft.util.profiling.ProfilerFiller;
 
 import org.slf4j.Logger;
 
+import java.io.BufferedReader;
 import java.io.IOException;
-import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
 import java.util.*;
 import java.util.Map.Entry;
 
@@ -28,7 +27,7 @@ public class PaintingsLoader extends SimplePreparableReloadListener<Map<Resource
 
     private static final String dataType = "paintings";
     private static final int dataTypeLength = dataType.length() + 1;
-    private static final int fileSuffixLength = ".json".length();
+    private static final int fileSuffixLength = ".png".length();
 
     protected static final ResourceLocation ID = Main.locate(dataType);
 
@@ -50,8 +49,10 @@ public class PaintingsLoader extends SimplePreparableReloadListener<Map<Resource
                     continue;
                 }
 
-                InputStreamReader reader = new InputStreamReader(resource.get().open(), StandardCharsets.UTF_8);
-                JsonObject jsonElement = Objects.requireNonNull(GsonHelper.fromJson(GSON, reader, JsonElement.class)).getAsJsonObject();
+                JsonObject jsonElement;
+                try (BufferedReader reader = resource.get().openAsReader()) {
+                    jsonElement = Objects.requireNonNull(GsonHelper.fromJson(GSON, reader, JsonElement.class)).getAsJsonObject();
+                }
 
                 boolean bundled = entry.getKey().getNamespace().equals(Main.MOD_ID);
                 if (bundled && !Configs.COMMON.enableBundledPaintings) continue;
@@ -71,7 +72,7 @@ public class PaintingsLoader extends SimplePreparableReloadListener<Map<Resource
                 Painting painting = new Painting(width, height, resolution, name, author, UUID.randomUUID(), Painting.Type.DATAPACK, flags, hash);
 
                 map.put(painting.location(), Map.entry(painting, entry.getValue()));
-            } catch (IllegalArgumentException | IOException | JsonParseException exception) {
+            } catch (IllegalArgumentException | IllegalStateException | IOException | JsonParseException exception) {
                 LOGGER.error("Couldn't load painting {} from {} ({})", imageIdentifier, entry.getKey(), exception);
             }
         }

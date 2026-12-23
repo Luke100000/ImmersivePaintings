@@ -93,7 +93,7 @@
   "immersive_paintings.error.hash_failed": "Зургийн хэш үүсгэхэд алдаа гарлаа!",
   "immersive_paintings.error.image_load_failed": "Зургийг ачаалж чадсангүй, лог шалгана уу!",
   "immersive_paintings.command.success.delete": "Хэрэглэгч %s-ийн бүх зургуудыг устгасан",
-  "immersive_paintings.command.error.no_player": "'%%s' зохиогчтой зургууд байхгүй",
+  "immersive_paintings.command.error.no_player": "'%s' зохиогчтой зургууд байхгүй",
   "config.immersive_paintings.common": "Ерөнхий тохиргоо",
   "config.immersive_paintings.client": "Клиентийн тохиргоо",
   "config.immersive_paintings.common.generalGroup": "Ерөнхий тохиргооны бүлэг",

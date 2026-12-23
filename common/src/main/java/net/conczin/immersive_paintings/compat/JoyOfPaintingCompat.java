@@ -16,21 +16,24 @@ public class JoyOfPaintingCompat implements PaintingImporter {
         ResourceLocation location = BuiltInRegistries.ITEM.getKey(stack.getItem());
         if (!location.getNamespace().equals("xercapaint")) return null;
 
-        int width = switch (location.getPath()) {
-            case "item_canvas", "item_canvas_tall", "item_canvas_glass", "item_canvas_glass_tall" -> 16;
-            case "item_canvas_large", "item_canvas_long", "item_canvas_glass_large", "item_canvas_glass_long" -> 32;
-            default -> 0;
+        // size in blocks
+        String path = location.getPath();
+        String size = switch (path.replace("_glass", "")) {
+            case "item_canvas" -> "1x1";
+            case "item_canvas_large" -> "2x2";
+            case "item_canvas_long" -> "2x1";
+            case "item_canvas_tall" -> "1x2";
+            default -> path.substring(path.lastIndexOf('_') + 1); // e.g. item_canvas_3x2
         };
-        int height = switch (location.getPath()) {
-            case "item_canvas", "item_canvas_long", "item_canvas_glass", "item_canvas_glass_long" -> 16;
-            case "item_canvas_large", "item_canvas_tall", "item_canvas_glass_large", "item_canvas_glass_tall" -> 32;
-            default -> 0;
-        };
-        if (width == 0 || !(getComponent(stack, "canvas_pixels") instanceof List<?> pixels) || pixels.size() != width * height) {
+        if (!size.matches("\\dx\\d")) return null;
+
+        int width = (size.charAt(0) - '0') * 16;
+        int height = (size.charAt(2) - '0') * 16;
+        if (!(getComponent(stack, "canvas_pixels") instanceof List<?> pixels) || pixels.size() != width * height) {
             return null;
         }
 
-        boolean glass = location.getPath().startsWith("item_canvas_glass");
+        boolean glass = path.startsWith("item_canvas_glass");
         BufferedImage image = new BufferedImage(width, height, glass ? BufferedImage.TYPE_INT_ARGB : BufferedImage.TYPE_INT_RGB);
         for (int i = 0; i < pixels.size(); i++) {
             if (!(pixels.get(i) instanceof Integer color)) return null;
@@ -40,7 +43,7 @@ public class JoyOfPaintingCompat implements PaintingImporter {
         Object title = getComponent(stack, "canvas_title");
         Object author = getComponent(stack, "canvas_author");
         return new Result(image, 16,
-                title instanceof String text ? text : "Unnamed Painting #" + player.getRandom().nextInt(1048576),
+                title instanceof String text ? text : "Unnamed Painting #" + Math.floorMod(pixels.hashCode(), 1048576),
                 author instanceof String text ? text : "Unknown Author", Painting.Type.XERCA
         );
     }

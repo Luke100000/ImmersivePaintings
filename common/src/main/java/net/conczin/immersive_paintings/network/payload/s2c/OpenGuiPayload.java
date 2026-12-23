@@ -66,11 +66,16 @@ public record OpenGuiPayload(GuiType guiType, int entityId, int minResolution, i
     // Move to different class so that the network registration does not think Screen is being loaded on the server
     private static class ScreenProxy {
         public static void load(int entityId, int minResolution, int maxResolution, boolean showOtherPlayersPaintings, boolean canUpload, boolean canModerate) {
-            Minecraft.getInstance().setScreen(new ImmersivePaintingScreen(
+            ImmersivePaintingScreen screen = new ImmersivePaintingScreen(
                     entityId,
                     minResolution, maxResolution,
                     showOtherPlayersPaintings, canUpload, canModerate
-            ));
+            );
+
+            // The painting might have been removed in the meantime
+            if (screen.entity != null) {
+                Minecraft.getInstance().setScreen(screen);
+            }
         }
     }
 }

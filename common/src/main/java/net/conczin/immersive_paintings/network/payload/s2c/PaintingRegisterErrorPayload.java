@@ -1,5 +1,6 @@
 package net.conczin.immersive_paintings.network.payload.s2c;
 
+import net.conczin.immersive_paintings.ClientPaintingManager;
 import net.conczin.immersive_paintings.Main;
 import net.conczin.immersive_paintings.client.gui.ImmersivePaintingScreen;
 import net.conczin.immersive_paintings.network.NetworkHandler;
@@ -34,7 +35,8 @@ public record PaintingRegisterErrorPayload(Optional<ResourceLocation> identifier
         runner.run(() -> {
             if (Minecraft.getInstance().screen instanceof ImmersivePaintingScreen screen) {
                 if (err.isEmpty()) {
-                    if (screen.entity != null && id.isPresent()) {
+                    // The upload might belong to a previously opened screen
+                    if (id.flatMap(ClientPaintingManager::getPainting).filter(screen::isUpload).isPresent()) {
                         NetworkHandler.Client.sendToServer(new PaintingEditPayload(screen.entity.getId(), Map.of(
                                 PaintingEditPayload.Option.MOTIVE, id.get().toString(),
                                 PaintingEditPayload.Option.FRAME, screen.entity.getFrame().toString(),

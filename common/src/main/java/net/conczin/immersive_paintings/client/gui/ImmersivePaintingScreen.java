@@ -75,6 +75,7 @@ public class ImmersivePaintingScreen extends Screen {
     private String currentImageName;
     private PixelatorSettings settings;
     private BufferedImage pixelatedImage;
+    private PaintingRegisterPayload upload;
 
     private List<File> screenshots = List.of();
     private int screenshotPage;
@@ -100,10 +101,6 @@ public class ImmersivePaintingScreen extends Screen {
             entity = painting;
         } else {
             entity = null;
-        }
-
-        if (entity == null) {
-            onClose();
         }
     }
 
@@ -269,7 +266,11 @@ public class ImmersivePaintingScreen extends Screen {
                 editBox.setMaxLength(1024);
 
                 addRenderableWidget(Button.builder(
-                                Component.translatable("immersive_paintings.gui.load"), sender -> loadImage(editBox.getValue()))
+                                Component.translatable("immersive_paintings.gui.load"), sender -> {
+                                    if (!loadImage(editBox.getValue())) {
+                                        setError(Component.translatable("immersive_paintings.error.image_load_failed"));
+                                    }
+                                })
                         .bounds(width / 2 - 50, height / 2 - 15, 100, 20)
                         .build()
                 );
@@ -452,6 +453,8 @@ public class ImmersivePaintingScreen extends Screen {
                 // Save
                 addRenderableWidget(Button.builder(
                                 Component.translatable("immersive_paintings.gui.save"), v -> {
+                                    clearError();
+
                                     byte[] encoded;
 
                                     try {
@@ -468,13 +471,14 @@ public class ImmersivePaintingScreen extends Screen {
                                         flags.add(Painting.Flag.GRAFFITI);
 
                                     // Using LazyNetworkManager here guarantees the register request won't arrive before the image is uploaded
-                                    LazyNetworkManager.sendToServer(new PaintingRegisterPayload(
+                                    upload = new PaintingRegisterPayload(
                                             settings.width,
                                             settings.height,
                                             settings.resolution,
                                             currentImageName,
                                             flags
-                                    ));
+                                    );
+                                    LazyNetworkManager.sendToServer(upload);
 
                                     setPage(Page.LOADING);
                                 })
@@ -867,8 +871,9 @@ public class ImmersivePaintingScreen extends Screen {
                 PaintingWidget paintingWidget = addRenderableWidget(new PaintingWidget(
                         (width / 2 + (x - SCREENSHOTS_PER_PAGE / 2) * 68) - 32, height / 2 + 15, 64, 48,
                         b -> {
-                            currentImage = ((PaintingWidget) b).getImage();
-                            if (currentImage != null) {
+                            BufferedImage image = ((PaintingWidget) b).getImage();
+                            if (image != null) {
+                                currentImage = image;
                                 currentImagePixelZoomCache = -1;
                                 currentImageName = file.getName();
                                 settings = new PixelatorSettings(currentImage, minResolution, maxResolution);
@@ -897,7 +902,16 @@ public class ImmersivePaintingScreen extends Screen {
         }
     }
 
+    public boolean isUpload(Painting painting) {
+        return upload != null && upload.equals(new PaintingRegisterPayload(painting.width(), painting.height(), painting.resolution(), painting.name(), painting.flags()));
+    }
+
     public void setPage(Page page) {
+        // No image to edit, e.g. when the screen was reopened during an upload
+        if (page == Page.CREATE && settings == null) {
+            return;
+        }
+
         Page previousPage = this.page;
         this.page = page;
         if (page != previousPage && isPaintingSelectionPage(page)) {
@@ -920,6 +934,7 @@ public class ImmersivePaintingScreen extends Screen {
 
         LocalPlayer player = Minecraft.getInstance().player;
         UUID uuid = player == null ? null : player.getUUID();
+        String search = filteredString.toLowerCase(Locale.ROOT);
         filteredPaintings.addAll(ClientPaintingManager.getPaintings().entrySet().stream()
                 .filter(e -> {
                     Painting p = e.getValue();
@@ -929,7 +944,7 @@ public class ImmersivePaintingScreen extends Screen {
                                    (page == Page.DATAPACKS && p.is(Painting.Type.DATAPACK))
                            ) &&
                            p.has(Painting.Flag.GRAFFITI) == entity.isGraffiti() &&
-                           e.getKey().toString().contains(filteredString) &&
+                           (p.name() + " " + p.author()).toLowerCase(Locale.ROOT).contains(search) &&
                            (filteredResolution == 0 || p.resolution() == filteredResolution) &&
                            (filteredWidth == 0 || p.width() == filteredWidth) &&
                            (filteredHeight == 0 || p.height() == filteredHeight);
@@ -984,9 +999,10 @@ public class ImmersivePaintingScreen extends Screen {
     }
 
     private boolean loadImage(String path) {
-        currentImage = loadImage(path, Main.locate("temp"));
-        currentImagePixelZoomCache = -1;
-        if (currentImage != null) {
+        BufferedImage image = loadImage(path, Main.locate("temp"));
+        if (image != null) {
+            currentImage = image;
+            currentImagePixelZoomCache = -1;
             currentImageName = toFileName(path);
             settings = new PixelatorSettings(currentImage, minResolution, maxResolution);
             setPage(Page.CREATE);

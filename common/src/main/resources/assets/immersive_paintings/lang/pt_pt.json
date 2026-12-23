@@ -18,7 +18,7 @@
   "immersive_paintings.gui.name": "Nome",
   "immersive_paintings.gui.width": "Largura: %s blocos",
   "immersive_paintings.gui.height": "Altura: %s blocos",
-  "immersive_paintings.gui.dither": "%s% % dither",
+  "immersive_paintings.gui.dither": "%s%% dither",
   "immersive_paintings.gui.colors": "%s cores",
   "immersive_paintings.gui.x_offset": "%s%% X offset",
   "immersive_paintings.gui.y_offset": "%s%% de compensação em Y",

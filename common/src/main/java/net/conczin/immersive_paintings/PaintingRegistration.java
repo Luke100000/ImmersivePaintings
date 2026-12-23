@@ -15,6 +15,7 @@ import java.math.BigInteger;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.util.Map;
 import java.util.function.Consumer;
 
 public class PaintingRegistration {
@@ -41,12 +42,6 @@ public class PaintingRegistration {
 
         if (image == null) {
             onError.accept("image_load_failed");
-            return null;
-        }
-
-        long count = ServerPaintingManager.getCustomPaintings(player.getServer()).values().stream().filter(p -> p.authorUUID().equals(player.getUUID())).count();
-        if (count >= Configs.COMMON.maxUserImages) {
-            onError.accept("limit_reached");
             return null;
         }
 
@@ -82,7 +77,15 @@ public class PaintingRegistration {
             painting = painting.withHash(hash);
             ResourceLocation identifier = painting.location();
 
+            // Reusing an existing painting is always fine
             MinecraftServer server = player.getServer();
+            Map<ResourceLocation, Painting> paintings = ServerPaintingManager.getCustomPaintings(server);
+            long count = paintings.values().stream().filter(p -> p.authorUUID().equals(player.getUUID())).count();
+            if (count >= Configs.COMMON.maxUserImages && !paintings.containsKey(identifier)) {
+                onError.accept("limit_reached");
+                return null;
+            }
+
             ServerPaintingManager.registerPainting(server, identifier, painting, image);
             NetworkHandler.sendToAllClients(server, new PaintingSyncPayload(identifier, painting));
             return identifier;
