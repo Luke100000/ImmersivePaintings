@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "A mund të përplasen entitetet me pikturat",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "Vetëm lojtarët mund të shkatërrojnë piktura",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "Vetëm sulmet e drejtpërdrejta të lojtarëve mund të dëmtojnë pikturat dhe grafitët.",
+  "config.immersive_paintings.common.protectFromAdventureMode": "Mbro nga Modi i Aventurës",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "Lojtarët në modalitetin e aventurës nuk mund të redaktojnë ose shkatërrojnë pikturat dhe grafitët.",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "Shfaq pikturat e lojtarëve të tjerë",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "A janë pikturat e lojtarëve të tjerë të dukshme në GUI për editimin e pikturave",
   "config.immersive_paintings.common.automaticImageResizing": "Rregullimi Automatik i Imazheve",

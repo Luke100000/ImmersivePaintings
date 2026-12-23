@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "Kas üksused võivad maalidega kokku põrkuda",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "Ainult mängijad saavad maalid hävitada",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "Ainult mängijate otsesed rünnakud võivad maalidele ja grafitile kahju tekitada",
+  "config.immersive_paintings.common.protectFromAdventureMode": "Kaitse seiklusrežiimi eest",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "Seiklusrežiimis mängijad ei saa maale ega graffiteid muuta ega hävitada",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "Näita teiste mängijate maale",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "Kas teiste mängijate maalid on maalide redigeerimise GUI-s nähtavad?",
   "config.immersive_paintings.common.automaticImageResizing": "Automaatne pildi suuruse muutmine",

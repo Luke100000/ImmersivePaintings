@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "Boleh objek bertembung dengan lukisan",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "Hanya Pemain Boleh Memusnahkan Lukisan",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "Hanya serangan pemain secara langsung boleh merosakkan lukisan dan grafiti.",
+  "config.immersive_paintings.common.protectFromAdventureMode": "Lindungi Daripada Mod Pengembaraan",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "Pemain dalam mod pengembaraan tidak boleh menyunting atau memusnahkan lukisan dan grafiti.",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "Tunjukkan Lukisan Pemain Lain",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "Adakah lukisan pemain lain boleh dilihat dalam GUI penyunting lukisan",
   "config.immersive_paintings.common.automaticImageResizing": "Pengubahsuaian Gambar Automatik",

@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "An féidir le nithe comhoibriú le péintéisí",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "Ní féidir ach le himreoirí pictiúir a scriosadh",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "Ní féidir ach ionsaithe díreacha ó imreoirí damáiste a dhéanamh do phictiúir agus do ghreimithe.",
+  "config.immersive_paintings.common.protectFromAdventureMode": "Cosain ó Mhód Eachtraíochta",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "Ní féidir le himreoirí i mód eachtraíochta pictiúir ná grafítí a chur in eagar ná a scriosadh.",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "Taispeáin Péintéisí na nImreoirí Eile",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "An bhfuil péintéisí na n-imreoirí eile le feiceáil sa GUI eagarthóireachta péintéireachta",
   "config.immersive_paintings.common.automaticImageResizing": "Athraigh Míreanna Uimhreach Gautomatic",

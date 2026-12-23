@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "Können sich Objekte mit Gemälden überschneiden",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "Nur Spieler können Gemälde zerstören",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "Nur direkte Angriffe von Spielern können Gemälde und Graffiti beschädigen",
+  "config.immersive_paintings.common.protectFromAdventureMode": "Vor dem Abenteuermodus schützen",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "Spieler im Abenteuermodus können Gemälde und Graffiti weder bearbeiten noch zerstören.",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "Gemälde anderer Spieler anzeigen",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "Sind die Gemälde anderer Spieler im Malbearbeitungs-GUI sichtbar",
   "config.immersive_paintings.common.automaticImageResizing": "Automatische Bildgrössenänderung",

@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "Kënne Entitéiten mat Molen kollidéieren",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "Nëmmen Spiller kënnen Gemälder zerstéieren",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "Nëmmen direkt Attacken op d'Spiller kënnen Gemälder a Graffiti beschiedegen.",
+  "config.immersive_paintings.common.protectFromAdventureMode": "Virun Abenteuermodus schützen",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "Spiller am Abenteuermodus kënnen Molereien a Graffiti net änneren oder zerstéieren.",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "Zousätzlech Molen vun aneren Spiller weisen",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "Sinn déi zousätzlech Molen vun aneren Spiller sichtbar an der Moolerei Editer GUI",
   "config.immersive_paintings.common.automaticImageResizing": "Automatesch Bild Gréisstännerung",

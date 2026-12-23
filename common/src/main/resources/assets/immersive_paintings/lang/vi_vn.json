@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "Các vật thể có thể va chạm với tranh không?",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "Chỉ có người chơi mới có thể phá hủy các bức tranh",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "Chỉ những đòn tấn công trực tiếp từ người chơi mới có thể gây hư hại cho các bức tranh và hình vẽ graffiti",
+  "config.immersive_paintings.common.protectFromAdventureMode": "Bảo vệ khỏi Chế độ Phiêu lưu",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "Người chơi ở chế độ phiêu lưu không thể chỉnh sửa hoặc phá hủy các bức tranh và hình vẽ graffiti",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "Xem tranh của người chơi khác",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "Các bức tranh của người chơi khác có hiển thị trong giao diện chỉnh sửa tranh không?",
   "config.immersive_paintings.common.automaticImageResizing": "Tự động điều chỉnh kích thước hình ảnh",

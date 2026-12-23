@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "Μπορεί οντότητες να συγκρούονται με πίνακες",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "Μόνο Οι Παίκτες Μπορούν Να Καταστρέψουν Πίνακες Ζωγραφικής",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "Μόνο άμεσες επιθέσεις παικτών μπορούν να βλάψουν πίνακες και γκράφιτι",
+  "config.immersive_paintings.common.protectFromAdventureMode": "Προστασία Από Τη Λειτουργία Περιπέτειας",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "Οι παίκτες σε λειτουργία περιπέτειας δεν μπορούν να επεξεργαστούν ή να καταστρέψουν πίνακες και γκράφιτι",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "Εμφάνιση Ζωγραφικών Άλλου Παίκτη",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "Είναι πίνακες άλλων παικτών ορατά στο γραφικό περιβάλλον επεξεργασίας ζωγραφικής",
   "config.immersive_paintings.common.automaticImageResizing": "Αυτόματη Αλλαγή Μεγέθους Εικόνας",

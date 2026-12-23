@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "Mogu li entiteti kolidirati sa slikama",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "Samo igrači mogu uništiti slike",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "Samo izravni napadi igrača mogu oštetiti slike i grafite.",
+  "config.immersive_paintings.common.protectFromAdventureMode": "Zaštiti od avanturističkog načina",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "Igrači u avanturističkom načinu ne mogu uređivati niti uništavati slike i grafite.",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "Pokaži slike drugih igrača",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "Jesu li slike drugih igrača vidljive u GUI-u za uređivanje slika",
   "config.immersive_paintings.common.automaticImageResizing": "Automatsko prilagođavanje slike",

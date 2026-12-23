@@ -39,7 +39,7 @@ public class PaintingWidget extends Button {
     // Specifically for screenshots where the image needs to be stored so it can be created when clicked
     public void update(Identifier identifier, BufferedImage image) {
         this.image = image;
-        update(identifier, 4, 2);
+        update(identifier, image.getWidth(), image.getHeight());
     }
 
     public void update(Identifier identifier, int paintingWidth, int paintingHeight) {

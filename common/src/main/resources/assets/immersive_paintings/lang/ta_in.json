@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "உள்ள/entities ஓவியங்களுடன் மோத முடியுமா",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "ஓவியங்களை அழிக்க வீரர்களால் மட்டுமே முடியும்",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "வண்ணப்பூச்சுகள் மற்றும் சுவரோவியங்களை சேதப்படுத்த, வீரர்களின் நேரடித் தாக்குதல்கள் மட்டுமே முடியும்.",
+  "config.immersive_paintings.common.protectFromAdventureMode": "சாகச பயன்முறையிலிருந்து பாதுகாக்கவும்",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "சாகச பயன்முறையில் உள்ள வீரர்கள் ஓவியங்களையும் கிராஃபிட்டிகளையும் திருத்தவோ அழிக்கவோ முடியாது.",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "மற்ற வீரர்களின் ஓவியங்களை காண்பிக்கவும்",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "மற்ற வீரரின் ஓவியங்கள் ஓவியத் திருத்த GUI யில் குறிக்கோளாக உள்ளதா",
   "config.immersive_paintings.common.automaticImageResizing": "Automatic Image Resizing",

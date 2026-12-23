@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "Kan entiteter kollidera med målningar",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "Endast spelare kan förstöra målningar",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "Endast direkta spelarattacker kan skada målningar och graffiti",
+  "config.immersive_paintings.common.protectFromAdventureMode": "Skydda från äventyrsläge",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "Spelare i äventyrsläge kan inte redigera eller förstöra målningar och graffiti",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "Visa andra spelares målningar",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "Är andra spelares målningar synliga i målningen redigera GUI",
   "config.immersive_paintings.common.automaticImageResizing": "Automatisk bildanpassning",
