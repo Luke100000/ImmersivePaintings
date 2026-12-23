@@ -890,6 +890,7 @@ public class ImmersivePaintingScreen extends Screen {
                                 currentImageName = file.getName();
                                 settings = new PixelatorSettings(currentImage, minResolution, maxResolution);
                                 setPage(Page.CREATE);
+                                preprocessImage(currentImage);
                                 pixelateImage();
                             }
                         },
@@ -926,6 +927,9 @@ public class ImmersivePaintingScreen extends Screen {
 
         Page previousPage = this.page;
         this.page = page;
+        if (page != previousPage) {
+            clearError();
+        }
         if (page != previousPage && isPaintingSelectionPage(page)) {
             filteredResolution = (page == Page.DATAPACKS ? 32 : 0);
         }
@@ -1018,6 +1022,7 @@ public class ImmersivePaintingScreen extends Screen {
             currentImageName = toFileName(path);
             settings = new PixelatorSettings(currentImage, minResolution, maxResolution);
             setPage(Page.CREATE);
+            preprocessImage(currentImage);
             pixelateImage();
             return true;
         }
@@ -1036,7 +1041,6 @@ public class ImmersivePaintingScreen extends Screen {
         try (InputStream stream = path.startsWith("http://") || path.startsWith("https://") ? openUrlStream(path) : new FileInputStream(path)) {
             BufferedImage image = ImageIO.read(stream);
             if (image != null) {
-                preprocessImage(image);
                 Minecraft.getInstance().execute(() -> {
                     Minecraft.getInstance().getTextureManager().register(identifier, new DynamicTexture(ImageManipulations.bufferedToNative(image)));
                 });
