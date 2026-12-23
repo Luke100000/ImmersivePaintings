@@ -214,8 +214,8 @@ public class ImmersivePaintingEntity extends HangingEntity {
         return Mth.sin(remaining * Mth.HALF_PI) * remaining * 0.2F;
     }
 
-    public static boolean canBeModifiedBy(Player player) {
-        return !player.isSpectator() && (player.mayBuild() || !Config.COMMON.protectFromAdventureMode);
+    public boolean canBeModifiedBy(Player player) {
+        return !player.isSpectator() && (player.mayBuild() || !Config.COMMON.protectFromAdventureMode) && level().mayInteract(player, pos);
     }
 
     @Override
@@ -226,7 +226,9 @@ public class ImmersivePaintingEntity extends HangingEntity {
             NetworkHandler.sendToClient(serverPlayer, PermissionsPayload.of(serverPlayer));
         }
 
-        if (player instanceof ServerPlayer serverPlayer && PaintingImports.interact(this, serverPlayer, hand)) {
+        if (player instanceof ServerPlayer serverPlayer
+                && (PaintingImports.interact(this, serverPlayer, InteractionHand.MAIN_HAND)
+                || PaintingImports.interact(this, serverPlayer, InteractionHand.OFF_HAND))) {
             return InteractionResult.CONSUME;
         }
 

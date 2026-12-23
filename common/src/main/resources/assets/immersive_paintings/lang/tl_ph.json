@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "Maaari bang makabangga ang mga entity sa mga pintura",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "Tanging ang mga manlalaro lamang ang makakapagwasak ng mga pinta.",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "Ang tanging direktang pag-atake ng manlalaro lamang ang makakasira sa mga pinta at graffiti.",
+  "config.immersive_paintings.common.protectFromAdventureMode": "Protektahan mula sa Adventure Mode",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "Hindi maaaring i-edit o sirain ng mga manlalaro sa adventure mode ang mga pinta at graffiti.",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "Ipakita ang mga Pintura ng Ibang Manlalaro",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "Visible ba ang mga pintura ng ibang manlalaro sa GUI ng pag-edit ng pintura",
   "config.immersive_paintings.common.automaticImageResizing": "Awtomatik na Pag-resize ng Larawan",

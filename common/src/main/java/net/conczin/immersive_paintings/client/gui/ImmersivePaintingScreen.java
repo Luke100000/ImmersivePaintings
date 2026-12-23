@@ -47,6 +47,7 @@ import java.nio.file.Path;
 import java.util.*;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.stream.Stream;
 
 public class ImmersivePaintingScreen extends Screen {
     private static final int SCREENSHOTS_PER_PAGE = 5;
@@ -74,6 +75,7 @@ public class ImmersivePaintingScreen extends Screen {
     private String currentImageName;
     private ImageManipulations.PixelatorSettings settings;
     private BufferedImage pixelatedImage;
+    private PaintingRegisterPayload upload;
 
     private List<File> screenshots = List.of();
     private int screenshotPage;
@@ -93,10 +95,6 @@ public class ImmersivePaintingScreen extends Screen {
         } else {
             entity = null;
         }
-
-        if (entity == null) {
-            onClose();
-        }
     }
 
     @Override
@@ -108,18 +106,26 @@ public class ImmersivePaintingScreen extends Screen {
     protected void init() {
         super.init();
 
+        //reload screenshots and photos exported by Exposure, newest first
+        screenshots = Stream.of("screenshots", "exposures")
+                .flatMap(folder -> listFiles(new File(Minecraft.getInstance().gameDirectory, folder)))
+                .filter(file -> file.getName().endsWith(".png"))
+                .map(file -> Map.entry(file.lastModified(), file)) // Query the date only once per file
+                .sorted(Map.Entry.<Long, File>comparingByKey().reversed())
+                .map(Map.Entry::getValue)
+                .toList();
+
         if (page == null) {
             setPage(Page.DATAPACKS);
         } else {
             refreshPage();
         }
+    }
 
-        //reload screenshots
-        File file = new File(Minecraft.getInstance().gameDirectory, "screenshots");
-        File[] files = file.listFiles(v -> v.getName().endsWith(".png"));
-        if (files != null) {
-            screenshots = Arrays.stream(files).toList();
-        }
+    // Exposure groups photos in subfolders
+    private static Stream<File> listFiles(File file) {
+        File[] files = file.listFiles();
+        return files == null ? Stream.of(file) : Arrays.stream(files).flatMap(ImmersivePaintingScreen::listFiles);
     }
 
     @Override
@@ -160,10 +166,6 @@ public class ImmersivePaintingScreen extends Screen {
                 matrix.scale(size, size);
                 graphics.blit(RenderPipelines.GUI_TEXTURED, ImmersivePaintings.locate("temp_pixelated"), 0, 0, 0, 0, tw, th, tw, th);
                 matrix.popMatrix();
-
-                if (error != null) {
-                    graphics.centeredText(font, error, width / 2, height / 2, 0xFFFF0000);
-                }
             }
             case FRAME -> {
                 graphics.centeredText(font, Component.translatable("immersive_paintings.gui.depth_offset", entity.getDepthOffset()), decreaseDepthButton.getX() + 60, decreaseDepthButton.getY() + 6, 0xFFFFFFFF);
@@ -199,6 +201,10 @@ public class ImmersivePaintingScreen extends Screen {
         }
 
         super.extractRenderState(graphics, mouseX, mouseY, delta);
+
+        if (error != null) {
+            graphics.centeredText(font, error, width / 2, height / 2, 0xFFFF0000);
+        }
     }
 
     private List<Identifier> getMaterialsList(Identifier frame) {
@@ -250,7 +256,11 @@ public class ImmersivePaintingScreen extends Screen {
                 editBox.setMaxLength(1024);
 
                 addRenderableWidget(Button.builder(
-                                Component.translatable("immersive_paintings.gui.load"), sender -> loadImage(editBox.getValue()))
+                                Component.translatable("immersive_paintings.gui.load"), sender -> {
+                                    if (!loadImage(editBox.getValue())) {
+                                        setError(Component.translatable("immersive_paintings.error.image_load_failed"));
+                                    }
+                                })
                         .bounds(width / 2 - 50, height / 2 - 15, 100, 20)
                         .build()
                 );
@@ -432,6 +442,8 @@ public class ImmersivePaintingScreen extends Screen {
                 // Save
                 addRenderableWidget(Button.builder(
                                 Component.translatable("immersive_paintings.gui.save"), v -> {
+                                    setError(null);
+
                                     byte[] encoded;
 
                                     try {
@@ -448,13 +460,14 @@ public class ImmersivePaintingScreen extends Screen {
                                         flags.add(Painting.Flag.GRAFFITI);
 
                                     // Using LazyNetworkManager here guarantees the register request won't arrive before the image is uploaded
-                                    LazyNetworkManager.sendToServer(new PaintingRegisterPayload(
+                                    upload = new PaintingRegisterPayload(
                                             settings.width,
                                             settings.height,
                                             settings.resolution,
                                             currentImageName,
                                             flags
-                                    ));
+                                    );
+                                    LazyNetworkManager.sendToServer(upload);
 
                                     setPage(Page.LOADING);
                                 })
@@ -490,7 +503,8 @@ public class ImmersivePaintingScreen extends Screen {
                 //search
                 EditBox editBox = addRenderableWidget(new EditBox(font, width / 2 - 65, height / 2 - 88, 130, 16, Component.translatable("immersive_paintings.gui.search")));
                 editBox.setMaxLength(64);
-                editBox.setSuggestion("search");
+                editBox.setValue(filteredString);
+                editBox.setSuggestion(filteredString.isEmpty() ? "search" : null);
                 editBox.setResponder(s -> {
                     filteredString = s;
                     updateSearch();
@@ -550,7 +564,8 @@ public class ImmersivePaintingScreen extends Screen {
                 //width
                 EditBox widthWidget = addRenderableWidget(new EditBox(font, width / 2 + 80, height / 2 - 88, 40, 16, Component.translatable("immersive_paintings.gui.filter_width")));
                 widthWidget.setMaxLength(2);
-                widthWidget.setSuggestion("width");
+                widthWidget.setValue(filteredWidth == 0 ? "" : String.valueOf(filteredWidth));
+                widthWidget.setSuggestion(filteredWidth == 0 ? "width" : null);
                 widthWidget.setResponder(s -> {
                     try {
                         filteredWidth = Integer.parseInt(s);
@@ -564,7 +579,8 @@ public class ImmersivePaintingScreen extends Screen {
                 //height
                 EditBox heightWidget = addRenderableWidget(new EditBox(font, width / 2 + 80 + 40, height / 2 - 88, 40, 16, Component.translatable("immersive_paintings.gui.filter_height")));
                 heightWidget.setMaxLength(2);
-                heightWidget.setSuggestion("height");
+                heightWidget.setValue(filteredHeight == 0 ? "" : String.valueOf(filteredHeight));
+                heightWidget.setSuggestion(filteredHeight == 0 ? "height" : null);
                 heightWidget.setResponder(s -> {
                     try {
                         filteredHeight = Integer.parseInt(s);
@@ -818,8 +834,9 @@ public class ImmersivePaintingScreen extends Screen {
                 PaintingWidget paintingWidget = addRenderableWidget(new PaintingWidget(
                         (width / 2 + (x - SCREENSHOTS_PER_PAGE / 2) * 68) - 32, height / 2 + 15, 64, 48,
                         b -> {
-                            currentImage = ((PaintingWidget) b).getImage();
-                            if (currentImage != null) {
+                            BufferedImage image = ((PaintingWidget) b).getImage();
+                            if (image != null) {
+                                currentImage = image;
                                 currentImagePixelZoomCache = -1;
                                 currentImageName = file.getName();
                                 settings = new ImageManipulations.PixelatorSettings(currentImage);
@@ -842,7 +859,16 @@ public class ImmersivePaintingScreen extends Screen {
         }
     }
 
+    public boolean isUpload(Painting painting) {
+        return upload != null && upload.equals(new PaintingRegisterPayload(painting.width(), painting.height(), painting.resolution(), painting.name(), painting.flags()));
+    }
+
     public void setPage(Page page) {
+        // No image to edit, e.g. when the screen was reopened during an upload
+        if (page == Page.CREATE && settings == null) {
+            return;
+        }
+
         Page previousPage = this.page;
         this.page = page;
         if (page != previousPage && isPaintingSelectionPage(page)) {
@@ -865,6 +891,7 @@ public class ImmersivePaintingScreen extends Screen {
 
         LocalPlayer player = Minecraft.getInstance().player;
         UUID uuid = player == null ? null : player.getUUID();
+        String search = filteredString.toLowerCase(Locale.ROOT);
         filteredPaintings.addAll(ClientPaintingManager.getPaintings().entrySet().stream()
                 .filter(e -> {
                     Painting p = e.getValue();
@@ -874,7 +901,7 @@ public class ImmersivePaintingScreen extends Screen {
                                    (page == Page.DATAPACKS && p.is(Painting.Type.DATAPACK))
                            ) &&
                            p.has(Painting.Flag.GRAFFITI) == entity.isGraffiti() &&
-                           e.getKey().toString().contains(filteredString) &&
+                           (p.name() + " " + p.author()).toLowerCase(Locale.ROOT).contains(search) &&
                            (filteredResolution == 0 || p.resolution() == filteredResolution) &&
                            (filteredWidth == 0 || p.width() == filteredWidth) &&
                            (filteredHeight == 0 || p.height() == filteredHeight);
@@ -929,9 +956,10 @@ public class ImmersivePaintingScreen extends Screen {
     }
 
     private boolean loadImage(String path) {
-        currentImage = loadImage(path, ImmersivePaintings.locate("temp"));
-        currentImagePixelZoomCache = -1;
-        if (currentImage != null) {
+        BufferedImage image = loadImage(path, ImmersivePaintings.locate("temp"));
+        if (image != null) {
+            currentImage = image;
+            currentImagePixelZoomCache = -1;
             currentImageName = toFileName(path);
             settings = new ImageManipulations.PixelatorSettings(currentImage);
             setPage(Page.CREATE);

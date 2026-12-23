@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "Vai vienības var sadurties ar gleznām",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "Tikai spēlētāji var iznīcināt gleznas",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "Gleznām un grafiti var nodarīt bojājumus tikai tieši spēlētāju uzbrukumi",
+  "config.immersive_paintings.common.protectFromAdventureMode": "Aizsargāt no piedzīvojumu režīma",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "Piedzīvojumu režīma spēlētāji nevar rediģēt vai iznīcināt gleznas un grafiti",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "Rādīt citu spēlētāju gleznas",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "Vai gleznu rediģēšanas GUI ir redzamas citu spēlētāju gleznas?",
   "config.immersive_paintings.common.automaticImageResizing": "Automātiska attēlu izmēru maiņa",

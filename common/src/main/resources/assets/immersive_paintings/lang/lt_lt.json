@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "Ar subjektai gali susidurti su paveikslais",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "Tik žaidėjai gali sunaikinti paveikslus",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "Tik tiesioginiai žaidėjų išpuoliai gali sugadinti paveikslus ir grafičius",
+  "config.immersive_paintings.common.protectFromAdventureMode": "Apsauga nuo nuotykių režimo",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "Nuotykių režime žaidėjai negali redaguoti ar sunaikinti paveikslų ir grafičių",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "Rodyti kitų žaidėjų paveikslus",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "Ar kitų žaidėjų paveikslai matomi paveikslų redagavimo GUI",
   "config.immersive_paintings.common.automaticImageResizing": "Automatinis vaizdo dydžio keitimas",

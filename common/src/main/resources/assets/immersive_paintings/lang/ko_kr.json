@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "엔티티가 그림과 충돌할 수 있습니까?",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "그림을 파괴할 수 있는 건 플레이어뿐이다",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "그림과 그래피티에 피해를 줄 수 있는 것은 플레이어의 직접 공격뿐입니다.",
+  "config.immersive_paintings.common.protectFromAdventureMode": "어드벤처 모드에서 보호하기",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "어드벤처 모드에서 플레이어는 그림이나 그래피티를 수정하거나 파괴할 수 없습니다.",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "다른 플레이어의 그림 보기",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "다른 플레이어의 그림이 그림 편집 GUI에 표시되나요?",
   "config.immersive_paintings.common.automaticImageResizing": "자동 이미지 크기 조정",

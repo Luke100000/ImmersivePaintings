@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "Дозволяє фігур зіткнутися з картинами",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "Лише гравці можуть Знищити малюнки",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "Прямі атаки гравців можуть завдати шкоди картинам та графіті",
+  "config.immersive_paintings.common.protectFromAdventureMode": "Захистити режим пригод",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "Гравці в авантюрному режимі не можуть редагувати або знищувати картини та графіті",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "Показувати малюнки іншого гравця",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "Ви видимі в редакторі картин інших гравців",
   "config.immersive_paintings.common.automaticImageResizing": "Автоматичне масштабування зображень",

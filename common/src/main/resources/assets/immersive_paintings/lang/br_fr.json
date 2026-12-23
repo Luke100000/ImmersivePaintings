@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "Gall ez eus an entitioù c'holl gant ar skeudennoù",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "N'eus nemet ar c'hoarierien a c'hall distrujañ livadurioù",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "N'eus nemet tagadennoù eeun ar c'hoarierien a c'hall ober droug d'an taolennoù ha d'ar graffiti.",
+  "config.immersive_paintings.common.protectFromAdventureMode": "Gwareziñ diouzh ar Mod Aventur",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "Ne c'hall ket ar c'hoarierien e mod avantur kemmañ pe distrujañ an taolennoù hag ar graffiti.",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "Diskouez skeudennoù an oberoù all",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "Emañ skeudennoù an oberoù all gwelet en ar GUI az a ger",
   "config.immersive_paintings.common.automaticImageResizing": "Kendalc'h ar Skeudenn kevel",

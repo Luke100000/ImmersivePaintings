@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "Объектілер суреттермен соқтығысуы мүмкін",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "Тек ойыншылар ғана суреттерді жоя алады",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "Тек тікелей ойыншы шабуылдары ғана суреттер мен граффитиге зиян келтіре алады.",
+  "config.immersive_paintings.common.protectFromAdventureMode": "Авантюрлық режимнен қорғау",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "Авантюрлық режимдегі ойыншылар суреттер мен граффитиді өңдей немесе жоя алмайды.",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "Басқа ойыншылардың суреттерін көрсету",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "Басқа ойыншының суреттері сурет редакторында көрінетін бе?",
   "config.immersive_paintings.common.automaticImageResizing": "Автоматты сурет өлшемін өзгерту",

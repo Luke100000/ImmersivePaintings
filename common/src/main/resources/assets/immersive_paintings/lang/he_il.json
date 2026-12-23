@@ -108,6 +108,8 @@
   "config.immersive_paintings.common.paintingsHaveCollision.desc": "האם ישויות יכולות להתנגש בציורים?",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer": "רק שחקנים יכולים להרוס ציורים",
   "config.immersive_paintings.common.canOnlyBeDestroyedByPlayer.desc": "רק התקפות ישירות של שחקנים יכולות לגרום נזק לציורים ולגרפיטי",
+  "config.immersive_paintings.common.protectFromAdventureMode": "הגנה מפני מצב ההרפתקה",
+  "config.immersive_paintings.common.protectFromAdventureMode.desc": "שחקנים במצב ההרפתקה אינם יכולים לערוך או להרוס ציורים וגרפיטי",
   "config.immersive_paintings.common.showOtherPlayersPaintings": "הצג ציורים של שחקנים אחרים",
   "config.immersive_paintings.common.showOtherPlayersPaintings.desc": "האם ציורים של שחקנים אחרים נראים בממשק המשתמש הגרפי לעריכת ציורים?",
   "config.immersive_paintings.common.automaticImageResizing": "שינוי גודל תמונה אוטומטי",
