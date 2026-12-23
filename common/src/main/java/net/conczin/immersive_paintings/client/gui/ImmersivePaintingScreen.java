@@ -152,6 +152,7 @@ public class ImmersivePaintingScreen extends Screen {
                 }
 
                 if (shouldUpload && pixelatedImage != null) {
+                    shouldUpload = false;
                     ClientPaintingManager.newTexture(ImmersivePaintings.locate("temp_pixelated"), pixelatedImage);
                 }
 
@@ -841,6 +842,7 @@ public class ImmersivePaintingScreen extends Screen {
                                 currentImageName = file.getName();
                                 settings = new ImageManipulations.PixelatorSettings(currentImage);
                                 setPage(Page.CREATE);
+                                preprocessImage(currentImage);
                                 pixelateImage();
                             }
                         },
@@ -871,6 +873,9 @@ public class ImmersivePaintingScreen extends Screen {
 
         Page previousPage = this.page;
         this.page = page;
+        if (page != previousPage) {
+            setError(null);
+        }
         if (page != previousPage && isPaintingSelectionPage(page)) {
             filteredResolution = (page == Page.DATAPACKS ? 32 : 0);
         }
@@ -963,6 +968,7 @@ public class ImmersivePaintingScreen extends Screen {
             currentImageName = toFileName(path);
             settings = new ImageManipulations.PixelatorSettings(currentImage);
             setPage(Page.CREATE);
+            preprocessImage(currentImage);
             pixelateImage();
             return true;
         }
@@ -995,21 +1001,6 @@ public class ImmersivePaintingScreen extends Screen {
             try {
                 BufferedImage image = ImageIO.read(stream);
                 if (image != null) {
-                    // Attempt to preprocess by checking for transparency on non-graffiti paintings
-                    setError(null);
-                    if (!entity.isGraffiti()) {
-                        for (int x = 0; x < image.getWidth(); x++) {
-                            for (int y = 0; y < image.getHeight(); y++) {
-                                int color = image.getRGB(x, y);
-                                if (((color >> 24) & 255) != 255) {
-                                    if (error == null)
-                                        setError(Component.translatable("immersive_paintings.gui.graffiti_warning"));
-                                    image.setRGB(x, y, (255 << 24) | (color & 0x00ffffff));
-                                }
-                            }
-                        }
-                    }
-
                     ClientPaintingManager.newTexture(identifier, image);
                     stream.close();
                     return image;
@@ -1020,6 +1011,23 @@ public class ImmersivePaintingScreen extends Screen {
         }
 
         return null;
+    }
+
+    // Only graffiti properly supports alpha
+    private void preprocessImage(BufferedImage image) {
+        setError(null);
+        if (!entity.isGraffiti()) {
+            for (int x = 0; x < image.getWidth(); x++) {
+                for (int y = 0; y < image.getHeight(); y++) {
+                    int color = image.getRGB(x, y);
+                    if (((color >> 24) & 255) != 255) {
+                        if (error == null)
+                            setError(Component.translatable("immersive_paintings.gui.graffiti_warning"));
+                        image.setRGB(x, y, (255 << 24) | (color & 0x00ffffff));
+                    }
+                }
+            }
+        }
     }
 
     private void adaptToPixelArt() {
