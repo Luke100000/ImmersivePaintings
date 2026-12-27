@@ -12,6 +12,7 @@ import javax.imageio.stream.ImageInputStream;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.awt.image.ColorModel;
+import java.awt.image.Raster;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -57,12 +58,16 @@ public class ImageManipulations {
     }
 
     public static NativeImage bufferedToNative(BufferedImage image) {
-        NativeImage nativeImage = new NativeImage(image.getWidth(), image.getHeight(), false);
+        int width = image.getWidth();
+        int height = image.getHeight();
+        NativeImage nativeImage = new NativeImage(width, height, false);
         ColorModel model = image.getColorModel();
+        Raster raster = image.getRaster();
+        Object elements = null;
 
-        for (int x = 0; x < image.getWidth(); x++) {
-            for (int y = 0; y < image.getHeight(); y++) {
-                Object elements = image.getRaster().getDataElements(x, y, null);
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+                elements = raster.getDataElements(x, y, elements);
 
                 int abgr = (model.getAlpha(elements) << 24) |
                            (model.getBlue(elements) << 16) |
