@@ -377,7 +377,7 @@ public class ImmersivePaintingEntity extends HangingEntity {
     }
 
     public void setDepthOffset(int offset) {
-        getEntityData().set(DEPTH_OFFSET, Mth.clamp(offset, -MAX_DEPTH_OFFSET, MAX_DEPTH_OFFSET));
+        getEntityData().set(DEPTH_OFFSET, Math.clamp(offset, -MAX_DEPTH_OFFSET, MAX_DEPTH_OFFSET));
     }
 
     public int getPaintingWidth() {

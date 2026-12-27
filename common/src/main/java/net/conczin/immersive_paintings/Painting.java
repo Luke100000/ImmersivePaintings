@@ -7,6 +7,7 @@ import com.mojang.serialization.codecs.PrimitiveCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.UUIDUtil;
+import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
@@ -31,7 +32,7 @@ public record Painting(int version, int width, int height, int resolution, Strin
             Codec.STRING.fieldOf("hash").forGetter(Painting::hash)
     ).apply(i, Painting::new));
 
-    public static final StreamCodec<ByteBuf, Painting> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
+    public static final StreamCodec<ByteBuf, Painting> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC, NbtAccounter::defaultQuota);
 
     public static final Identifier DEFAULT_IDENTIFIER = ImmersivePaintings.locate("textures/block/frame/canvas.png");
 
@@ -126,6 +127,6 @@ public record Painting(int version, int width, int height, int resolution, Strin
             }
         };
 
-        public static final StreamCodec<ByteBuf, EnumSet<Flag>> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
+        public static final StreamCodec<ByteBuf, EnumSet<Flag>> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC, NbtAccounter::defaultQuota);
     }
 }

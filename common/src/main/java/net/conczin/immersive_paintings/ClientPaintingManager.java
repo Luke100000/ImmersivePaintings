@@ -1,6 +1,5 @@
 package net.conczin.immersive_paintings;
 
-import com.mojang.blaze3d.platform.NativeImage;
 import net.conczin.immersive_paintings.client.gui.ImmersivePaintingScreen;
 import net.conczin.immersive_paintings.network.NetworkHandler;
 import net.conczin.immersive_paintings.network.payload.c2s.ImageRequestPayload;
@@ -9,9 +8,11 @@ import net.conczin.immersive_paintings.registry.Config;
 import net.conczin.immersive_paintings.util.Cache;
 import net.conczin.immersive_paintings.util.ImageManipulations;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.client.renderer.texture.TextureContents;
 import net.minecraft.client.renderer.texture.TextureManager;
+import net.minecraft.client.renderer.texture.TextureProvider2d;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.packs.resources.ResourceManager;
 
 import java.awt.image.BufferedImage;
 import java.io.IOException;
@@ -54,11 +55,14 @@ public class ClientPaintingManager {
     }
 
     public static void newTexture(Identifier location, BufferedImage data) {
-        Minecraft.getInstance().execute(() -> {
-            NativeImage image = ImageManipulations.bufferedToNative(data);
-            DynamicTexture texture = new DynamicTexture(location::toString, image);
-            Minecraft.getInstance().getTextureManager().register(location, texture);
-        });
+        Minecraft minecraft = Minecraft.getInstance();
+        minecraft.execute(() -> minecraft.getTextureManager().registerProvider(location, new TextureProvider2d() {
+            @Override
+            public TextureContents prepareState(ResourceManager resources, Identifier id) {
+                // The texture manager closes these contents after each upload, including reloads.
+                return new TextureContents(ImageManipulations.bufferedToNative(data), null);
+            }
+        }));
     }
 
     public static Map<Identifier, Painting> getPaintings() {

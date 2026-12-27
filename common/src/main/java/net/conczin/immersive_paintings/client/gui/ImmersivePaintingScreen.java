@@ -27,7 +27,7 @@ import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
@@ -129,7 +129,7 @@ public class ImmersivePaintingScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         if (page == Page.FRAME) {
             decreaseDepthButton.active = entity.getDepthOffset() > -ImmersivePaintingEntity.MAX_DEPTH_OFFSET;
             increaseDepthButton.active = entity.getDepthOffset() < ImmersivePaintingEntity.MAX_DEPTH_OFFSET;
@@ -165,7 +165,7 @@ public class ImmersivePaintingScreen extends Screen {
                 matrix.pushMatrix();
                 matrix.translate(width / 2.0f - tw * size / 2.0f, height / 2.0f - th * size / 2.0f);
                 matrix.scale(size, size);
-                graphics.blit(RenderPipelines.GUI_TEXTURED, ImmersivePaintings.locate("temp_pixelated"), 0, 0, 0, 0, tw, th, tw, th);
+                graphics.blit(GuiPipeline.TEXTURED, ImmersivePaintings.locate("temp_pixelated"), 0, 0, 0, 0, tw, th, tw, th);
                 matrix.popMatrix();
             }
             case FRAME -> {
@@ -186,7 +186,6 @@ public class ImmersivePaintingScreen extends Screen {
 
                 // Copy drawWordWrap method from GuiGraphicsExtractor but center the resulting string
                 graphics.fill(width / 2 - 160, height / 2 - 50, width / 2 + 160, height / 2 + 50, 0x88000000);
-                //graphics.blit(RenderPipelines.GUI_TEXTURED, background, width / 2 - 160, height / 2 - 50, 0, 0, 320, 100, 32, 32);
                 int y = height / 2 - 35;
                 for (FormattedCharSequence t : font.split(component, 300)) {
                     graphics.centeredText(font, t, width / 2, y, 0xFFFFFFFF);
@@ -201,7 +200,7 @@ public class ImmersivePaintingScreen extends Screen {
             }
         }
 
-        super.extractRenderState(graphics, mouseX, mouseY, delta);
+        super.extractRenderState(graphics);
 
         if (error != null) {
             graphics.centeredText(font, error, width / 2, height / 2, 0xFFFF0000);
@@ -318,13 +317,15 @@ public class ImmersivePaintingScreen extends Screen {
                 // Resolution
                 int x = width / 2 - 200;
 
-                Button resolutionWidget = addRenderableOnly(Button
+                Button resolutionWidget = addRenderableWidget(Button
                         .builder(Component.literal(String.valueOf(settings.resolution)), sender -> {})
                         .pos(x + 25, y)
                         .size(50, 20)
                         .tooltip(Tooltip.create(Component.translatable("immersive_paintings.gui.tooltip.resolution")))
                         .build()
                 );
+
+                resolutionWidget.active = false;
 
                 addRenderableWidget(Button
                         .builder(Component.literal("<"), sender -> {

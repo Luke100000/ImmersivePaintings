@@ -1,6 +1,7 @@
 package net.conczin.immersive_paintings.neoforge;
 
 import net.conczin.immersive_paintings.ImmersivePaintings;
+import net.conczin.immersive_paintings.Permission;
 import net.conczin.immersive_paintings.ServerPaintingManager;
 import net.conczin.immersive_paintings.neoforge.platform.NeoForgePlatformHelper;
 import net.conczin.immersive_paintings.network.LazyNetworkManager;
@@ -8,8 +9,6 @@ import net.conczin.immersive_paintings.registry.*;
 import net.conczin.immersive_paintings.network.NetworkHandler;
 import net.conczin.immersive_paintings.network.payload.ImmersivePayload;
 import net.conczin.immersive_paintings.resources.PaintingsLoader;
-import net.conczin.immersive_paintings.util.PaintingArgumentType;
-import net.minecraft.commands.synchronization.ArgumentTypeInfos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -30,6 +29,7 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import net.neoforged.neoforge.registries.RegisterEvent;
 import net.neoforged.neoforge.server.permission.events.PermissionGatherEvent;
+import net.neoforged.neoforge.server.permission.handler.NeoPermissionProviderCheck;
 
 @Mod(ImmersivePaintings.MOD_ID)
 @EventBusSubscriber(modid = ImmersivePaintings.MOD_ID)
@@ -47,10 +47,6 @@ public final class CommonNeoForge {
         // Entity
         Entity.register((id, entityType) -> event.register(BuiltInRegistries.ENTITY_TYPE.key(), id, () -> entityType));
         Entity.registerSerializers((id, entitySerializer) -> event.register(NeoForgeRegistries.ENTITY_DATA_SERIALIZERS.key(), id, () -> entitySerializer));
-
-        // Commands
-        ArgumentTypeInfos.registerByClass(PaintingArgumentType.class, PaintingArgumentType.INFO);
-        event.register(BuiltInRegistries.COMMAND_ARGUMENT_TYPE.key(), ImmersivePaintings.locate("painting_argument"), () -> PaintingArgumentType.INFO);
     }
 
     @SubscribeEvent
@@ -74,7 +70,10 @@ public final class CommonNeoForge {
 
     @SubscribeEvent
     public static void registerCommands(RegisterCommandsEvent event) {
-        Command.register(event.getDispatcher()::register);
+        Command.register(event.getDispatcher()::register, new NeoPermissionProviderCheck<>(source ->
+                source.player() == null
+                        ? Permission.COMMAND.hasFallbackLevel(source.permissions())
+                        : Permission.COMMAND.check(source.player())));
     }
 
     @SubscribeEvent
