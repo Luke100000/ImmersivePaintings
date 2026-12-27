@@ -8,7 +8,7 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.input.InputWithModifiers;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.input.MouseButtonInfo;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.Nullable;
@@ -65,7 +65,7 @@ public class PaintingWidget extends Button {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor graphics, int i, int i1, float v) {
+    protected void extractContents(GuiGraphicsExtractor graphics) {
         Matrix3x2fStack matrix = graphics.pose();
         matrix.pushMatrix();
         float scale = Math.min((float)width / paintingWidth, (float)height / paintingHeight);
@@ -74,7 +74,7 @@ public class PaintingWidget extends Button {
         }
         matrix.translate(getX() + (width - paintingWidth * scale) / 2, getY() + (height - paintingHeight * scale) / 2);
         matrix.scale(scale, scale);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, identifier, 0, 0, 0, 0, paintingWidth, paintingHeight, paintingWidth, paintingHeight);
+        graphics.blit(GuiPipeline.TEXTURED, identifier, 0, 0, 0, 0, paintingWidth, paintingHeight, paintingWidth, paintingHeight);
         matrix.popMatrix();
     }
 }

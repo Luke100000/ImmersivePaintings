@@ -3,7 +3,7 @@ package net.conczin.immersive_paintings.client.gui.widgets;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -22,8 +22,8 @@ public class TexturedButtonWidget extends Button {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor graphics, int i, int i1, float v) {
-        graphics.blit(RenderPipelines.GUI_TEXTURED_PREMULTIPLIED_ALPHA, texture, getX(), getY(), 0, (active ? 0 : 16), w, h, tw, th);
+    protected void extractContents(GuiGraphicsExtractor graphics) {
+        graphics.blit(GuiPipeline.TEXTURED_PREMULTIPLIED_ALPHA, texture, getX(), getY(), 0, (active ? 0 : 16), w, h, tw, th);
 
         int j = active ? 0xFFFFFF : 0xA0A0A0;
         graphics.centeredText(Minecraft.getInstance().font, getMessage(), getX() + width / 2, getY() + (height - 8) / 2, j | Mth.ceil(alpha * 255.0f) << 24);
