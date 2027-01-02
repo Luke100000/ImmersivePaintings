@@ -21,15 +21,19 @@ import java.util.Map;
 public class ObjectLoader extends SimplePreparableReloadListener<Map<ResourceLocation, Resource>> {
     protected static final ResourceLocation ID = Main.locate("objects");
 
-    private static Map<ResourceLocation, List<Face>> objects = Map.of();
-    private static Map<ResourceLocation, FrameGeometry> frames = Map.of();
+    private static final Map<ResourceLocation, List<Face>> objects = new HashMap<>();
+    private static final Map<ResourceLocation, FrameGeometry> frames = new HashMap<>();
 
     public static List<Face> getFaces(ResourceLocation id) {
         return objects.getOrDefault(id, List.of());
     }
 
-    public static FrameGeometry getFrame(ResourceLocation id) {
-        return frames.getOrDefault(id, FrameGeometry.EMPTY);
+    public static FrameGeometry getFrame(ResourceLocation frame) {
+        return frames.computeIfAbsent(frame, key -> new FrameGeometry(
+                getFramePart(key, "bottom"),
+                getFramePart(key, "top"),
+                getFramePart(key, "right"),
+                getFramePart(key, "left")));
     }
 
     @Override
@@ -39,43 +43,23 @@ public class ObjectLoader extends SimplePreparableReloadListener<Map<ResourceLoc
 
     @Override
     protected void apply(Map<ResourceLocation, Resource> o, ResourceManager manager, ProfilerFiller profiler) {
-        Map<ResourceLocation, List<Face>> loadedObjects = new HashMap<>();
+        objects.clear();
+        frames.clear();
         o.forEach((id, res) -> {
             try (InputStream stream = res.open()) {
                 ArrayList<Face> faces = new Builder(new BufferedReader(new InputStreamReader(stream))).faces;
-                loadedObjects.put(id, faces);
+                objects.put(id, faces);
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
         });
-
-        Map<ResourceLocation, FrameGeometry> loadedFrames = new HashMap<>();
-        for (ResourceLocation id : loadedObjects.keySet()) {
-            String path = id.getPath();
-            int separator = path.lastIndexOf('/');
-            if (separator <= 0) continue;
-
-            switch (path.substring(separator + 1)) {
-                case "bottom.obj", "top.obj", "right.obj", "left.obj" -> {
-                    ResourceLocation frame = ResourceLocation.fromNamespaceAndPath(id.getNamespace(), path.substring(0, separator));
-                    loadedFrames.computeIfAbsent(frame, key -> new FrameGeometry(
-                            getFramePart(loadedObjects, key, "bottom"),
-                            getFramePart(loadedObjects, key, "top"),
-                            getFramePart(loadedObjects, key, "right"),
-                            getFramePart(loadedObjects, key, "left")));
-                }
-            }
-        }
-        objects = loadedObjects;
-        frames = loadedFrames;
     }
 
-    private static List<Face> getFramePart(Map<ResourceLocation, List<Face>> objects, ResourceLocation frame, String part) {
+    private static List<Face> getFramePart(ResourceLocation frame, String part) {
         ResourceLocation id = ResourceLocation.fromNamespaceAndPath(frame.getNamespace(), frame.getPath() + "/" + part + ".obj");
-        return objects.getOrDefault(id, List.of());
+        return getFaces(id);
     }
 
     public record FrameGeometry(List<Face> bottom, List<Face> top, List<Face> right, List<Face> left) {
-        private static final FrameGeometry EMPTY = new FrameGeometry(List.of(), List.of(), List.of(), List.of());
     }
 }
